@@ -11,6 +11,12 @@ import {
 } from "@/schemas/analysis";
 
 import {
+  getSigningSecret,
+  verifyAnalysisSignature,
+} from "@/lib/analysis-signature";
+import { logEvent } from "@/lib/observability";
+
+import {
   createAnalysisRecord,
   getAnalysisRecords,
 } from "@/lib/db/analyses";
@@ -26,6 +32,9 @@ const SaveAnalysisSchema = z.object({
     .max(100)
     .nullable()
     .optional(),
+
+  // HMAC-SHA256 hex digest issued by POST /api/analyze.
+  signature: z.string().regex(/^[a-f0-9]{64}$/),
 });
 
 function errorResponse(
@@ -83,7 +92,31 @@ export async function POST(request: Request) {
     );
   }
 
-  // Step 3 — Persist
+  // Step 3 — Only save analyses this server generated
+  const isAuthentic = verifyAnalysisSignature(
+    {
+      input: parsed.data.input,
+      analysis: parsed.data.analysis,
+      model: parsed.data.model ?? null,
+    },
+    parsed.data.signature,
+    getSigningSecret(),
+  );
+
+  if (!isAuthentic) {
+    logEvent("error", "analyses.create.rejected", {
+      requestId,
+      category: "invalid_signature",
+    });
+
+    return errorResponse(
+      403,
+      "Analysis signature is invalid.",
+      requestId,
+    );
+  }
+
+  // Step 4 — Persist
   try {
     const record = await createAnalysisRecord(
       parsed.data.input,
@@ -104,7 +137,7 @@ export async function POST(request: Request) {
       },
     );
   } catch {
-    console.error("analyses.create.failed", {
+    logEvent("error", "analyses.create.failed", {
       requestId,
       category: "database_error",
     });
@@ -134,7 +167,7 @@ export async function GET() {
       },
     );
   } catch {
-    console.error("analyses.list.failed", {
+    logEvent("error", "analyses.list.failed", {
       requestId,
       category: "database_error",
     });

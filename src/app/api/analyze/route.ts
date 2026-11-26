@@ -15,6 +15,11 @@ import {
   AIOutputValidationError,
 } from "@/lib/ai/validate-ai-response";
 
+import { getOpenAIModel } from "@/lib/ai/config";
+import {
+  getSigningSecret,
+  signAnalysis,
+} from "@/lib/analysis-signature";
 import { logEvent } from "@/lib/observability";
 
 function jsonResponse(
@@ -65,8 +70,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const model =
-    process.env.OPENAI_MODEL ?? "gpt-5.4-mini";
+  const model = getOpenAIModel();
 
   logEvent("info", "ai.analysis.started", {
     requestId,
@@ -75,7 +79,14 @@ export async function POST(request: Request) {
 
   try {
     const analysis = await analyzeStartup(
-      validated.data
+      validated.data,
+      requestId,
+    );
+
+    // Sign exactly what the client may later ask us to save.
+    const signature = signAnalysis(
+      { input: validated.data, analysis, model },
+      getSigningSecret(),
     );
 
     logEvent("info", "ai.analysis.completed", {
@@ -86,7 +97,7 @@ export async function POST(request: Request) {
     });
 
     return jsonResponse(
-      { analysis, requestId, model },
+      { analysis, requestId, model, signature },
       200,
       requestId
     );

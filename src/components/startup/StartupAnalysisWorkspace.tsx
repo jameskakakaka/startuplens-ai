@@ -20,6 +20,8 @@ type AnalysisSnapshot = {
   input: StartupInput;
   analysis: StartupAnalysis;
   model: string | null;
+  // Server-issued HMAC; required to save the analysis.
+  signature: string | null;
 };
 
 function getStringProperty(
@@ -123,6 +125,7 @@ export default function StartupAnalysisWorkspace() {
         input,
         analysis: parsed.data,
         model: getStringProperty(body, "model"),
+        signature: getStringProperty(body, "signature"),
       });
     } catch (err) {
       setError(

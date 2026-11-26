@@ -12,6 +12,16 @@ import {
   fixtureAnalysis,
 } from "../fixtures/analysis";
 
+import { signAnalysis } from "@/lib/analysis-signature";
+
+// Tests use a fixed secret instead of the dev fallback.
+process.env.ANALYSIS_SIGNING_SECRET = "test-secret";
+
+const validSignature = signAnalysis(
+  { input: fixtureInput, analysis: fixtureAnalysis, model: null },
+  "test-secret",
+);
+
 const mocks = vi.hoisted(() => ({
   create: vi.fn(),
   list: vi.fn(),
@@ -48,6 +58,7 @@ describe("POST /api/analyses", () => {
         body: JSON.stringify({
           input: fixtureInput,
           analysis: fixtureAnalysis,
+          signature: validSignature,
         }),
       }
     );
@@ -59,6 +70,52 @@ describe("POST /api/analyses", () => {
     expect(body.id).toBeDefined();
 
     expect(mocks.create).toHaveBeenCalledOnce();
+  });
+
+  it("rejects a forged analysis with 403", async () => {
+    // Same shape, but the client raised the score.
+    const forged = {
+      ...fixtureAnalysis,
+      scores: {
+        ...fixtureAnalysis.scores,
+        market: { ...fixtureAnalysis.scores.market, score: 10 },
+      },
+    };
+
+    const request = new Request(
+      "http://localhost:3001/api/analyses",
+      {
+        method: "POST",
+        body: JSON.stringify({
+          input: fixtureInput,
+          analysis: forged,
+          signature: validSignature,
+        }),
+      }
+    );
+
+    const response = await POST(request);
+
+    expect(response.status).toBe(403);
+    expect(mocks.create).not.toHaveBeenCalled();
+  });
+
+  it("rejects a missing signature", async () => {
+    const request = new Request(
+      "http://localhost:3001/api/analyses",
+      {
+        method: "POST",
+        body: JSON.stringify({
+          input: fixtureInput,
+          analysis: fixtureAnalysis,
+        }),
+      }
+    );
+
+    const response = await POST(request);
+
+    expect(response.status).toBe(400);
+    expect(mocks.create).not.toHaveBeenCalled();
   });
 
   it("rejects invalid startup input", async () => {
@@ -129,6 +186,7 @@ describe("POST /api/analyses", () => {
         body: JSON.stringify({
           input: fixtureInput,
           analysis: fixtureAnalysis,
+          signature: validSignature,
         }),
       }
     );
