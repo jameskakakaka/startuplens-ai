@@ -39,10 +39,22 @@ OUTPUT CONTRACT
 - Confidence must be Low, Medium, or High.
 `;
 
+/**
+ * Serialize untrusted input so it cannot close the
+ * <startup_data> delimiter. Escaping "<" and ">" as JSON
+ * unicode escapes keeps the JSON valid and readable for the
+ * model, but a literal "</startup_data>" can no longer appear.
+ */
+export function serializeUntrustedData(input: unknown): string {
+  return JSON.stringify(input, null, 2)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e");
+}
+
 export function buildStartupAnalysisPrompt(
   input: StartupInput
 ): string {
-  const context = JSON.stringify(input, null, 2);
+  const context = serializeUntrustedData(input);
 
   return `
 SCORING AND CONFIDENCE RUBRIC
