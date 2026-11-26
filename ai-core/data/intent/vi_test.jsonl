@@ -1,0 +1,80 @@
+{"text": "Thẻ của tôi đặt hai tuần rồi mà vẫn chưa nhận được.", "label": "card_arrival"}
+{"text": "Bao giờ thẻ mới được giao tới nhà tôi?", "label": "card_arrival"}
+{"text": "Tôi chưa nhận được thẻ ngân hàng qua bưu điện.", "label": "card_arrival"}
+{"text": "Thẻ gửi về chưa thấy đâu, kiểm tra giúp tôi với.", "label": "card_arrival"}
+{"text": "Sao lâu vậy mà thẻ vẫn chưa tới?", "label": "card_arrival"}
+{"text": "Tôi bị mất thẻ rồi, phải làm sao?", "label": "lost_or_stolen_card"}
+{"text": "Ví của tôi bị trộm, trong đó có thẻ ngân hàng.", "label": "lost_or_stolen_card"}
+{"text": "Tôi đánh rơi thẻ ở đâu đó, khóa thẻ giúp tôi.", "label": "lost_or_stolen_card"}
+{"text": "Thẻ của tôi bị đánh cắp hôm qua.", "label": "lost_or_stolen_card"}
+{"text": "Tôi không tìm thấy thẻ nữa, cần báo mất thẻ.", "label": "lost_or_stolen_card"}
+{"text": "Làm sao để đổi mã PIN của thẻ?", "label": "change_pin"}
+{"text": "Tôi muốn thay mã PIN mới.", "label": "change_pin"}
+{"text": "Có thể đổi PIN trên ứng dụng không?", "label": "change_pin"}
+{"text": "Hướng dẫn tôi cách đổi mã PIN thẻ.", "label": "change_pin"}
+{"text": "Tôi muốn đặt lại mã PIN khác.", "label": "change_pin"}
+{"text": "Tôi nhập sai PIN ba lần và thẻ bị khóa.", "label": "pin_blocked"}
+{"text": "Mã PIN của tôi bị khóa rồi, mở lại thế nào?", "label": "pin_blocked"}
+{"text": "Thẻ báo PIN bị chặn, tôi phải làm gì?", "label": "pin_blocked"}
+{"text": "Tôi không dùng được thẻ vì PIN đã bị khóa.", "label": "pin_blocked"}
+{"text": "Làm sao mở khóa mã PIN?", "label": "pin_blocked"}
+{"text": "Tỷ giá đổi từ đô la sang đồng hôm nay là bao nhiêu?", "label": "exchange_rate"}
+{"text": "Các bạn dùng tỷ giá nào để quy đổi ngoại tệ?", "label": "exchange_rate"}
+{"text": "Tỷ giá euro hiện tại thế nào?", "label": "exchange_rate"}
+{"text": "Tôi muốn biết tỷ giá hối đoái của ứng dụng.", "label": "exchange_rate"}
+{"text": "Tỷ giá quy đổi có cập nhật theo thời gian thực không?", "label": "exchange_rate"}
+{"text": "Tôi nạp tiền vào tài khoản nhưng bị lỗi.", "label": "top_up_failed"}
+{"text": "Giao dịch nạp tiền không thành công.", "label": "top_up_failed"}
+{"text": "Sao tôi không nạp tiền được vào ví?", "label": "top_up_failed"}
+{"text": "Nạp tiền bằng thẻ cứ báo thất bại.", "label": "top_up_failed"}
+{"text": "Lệnh nạp tiền của tôi bị từ chối, tại sao vậy?", "label": "top_up_failed"}
+{"text": "Thẻ của tôi bị từ chối khi thanh toán ở cửa hàng.", "label": "declined_card_payment"}
+{"text": "Sao thanh toán bằng thẻ lại không được chấp nhận?", "label": "declined_card_payment"}
+{"text": "Tôi quẹt thẻ mua hàng nhưng bị từ chối.", "label": "declined_card_payment"}
+{"text": "Giao dịch thẻ của tôi liên tục bị từ chối.", "label": "declined_card_payment"}
+{"text": "Thanh toán online bằng thẻ bị báo declined.", "label": "declined_card_payment"}
+{"text": "Rút tiền mặt ở ATM có mất phí không?", "label": "cash_withdrawal_charge"}
+{"text": "Sao tôi bị trừ phí khi rút tiền?", "label": "cash_withdrawal_charge"}
+{"text": "Phí rút tiền mặt là bao nhiêu?", "label": "cash_withdrawal_charge"}
+{"text": "Tôi thấy có khoản phí sau khi rút tiền ở cây ATM.", "label": "cash_withdrawal_charge"}
+{"text": "Rút tiền nước ngoài bị tính phí thế nào?", "label": "cash_withdrawal_charge"}
+{"text": "Tôi chuyển khoản rồi mà người nhận chưa nhận được tiền.", "label": "transfer_not_received_by_recipient"}
+{"text": "Bạn tôi nói chưa thấy tiền tôi chuyển.", "label": "transfer_not_received_by_recipient"}
+{"text": "Chuyển tiền hôm qua nhưng tài khoản người nhận vẫn chưa có.", "label": "transfer_not_received_by_recipient"}
+{"text": "Người nhận không nhận được khoản chuyển khoản của tôi.", "label": "transfer_not_received_by_recipient"}
+{"text": "Tiền chuyển đi đâu mất rồi, bên kia chưa nhận.", "label": "transfer_not_received_by_recipient"}
+{"text": "Tôi cần xác minh danh tính như thế nào?", "label": "verify_my_identity"}
+{"text": "Làm sao để xác thực tài khoản bằng căn cước công dân?", "label": "verify_my_identity"}
+{"text": "Ứng dụng yêu cầu xác minh danh tính, tôi phải làm gì?", "label": "verify_my_identity"}
+{"text": "Tôi muốn hoàn tất bước xác minh danh tính.", "label": "verify_my_identity"}
+{"text": "Cần những giấy tờ gì để xác minh danh tính?", "label": "verify_my_identity"}
+{"text": "Tôi muốn đóng tài khoản.", "label": "terminate_account"}
+{"text": "Làm sao để xóa tài khoản của tôi?", "label": "terminate_account"}
+{"text": "Tôi không dùng nữa, hủy tài khoản giúp tôi.", "label": "terminate_account"}
+{"text": "Hướng dẫn tôi khóa vĩnh viễn tài khoản.", "label": "terminate_account"}
+{"text": "Tôi muốn chấm dứt sử dụng dịch vụ và đóng tài khoản.", "label": "terminate_account"}
+{"text": "Tôi có thể thêm thẻ vào Apple Pay không?", "label": "apple_pay_or_google_pay"}
+{"text": "Ứng dụng có hỗ trợ Google Pay không?", "label": "apple_pay_or_google_pay"}
+{"text": "Làm sao liên kết thẻ với Apple Pay?", "label": "apple_pay_or_google_pay"}
+{"text": "Tôi muốn thanh toán bằng Google Pay.", "label": "apple_pay_or_google_pay"}
+{"text": "Thẻ của các bạn dùng được với ví Apple không?", "label": "apple_pay_or_google_pay"}
+{"text": "Tôi bị trừ tiền hai lần cho cùng một giao dịch.", "label": "transaction_charged_twice"}
+{"text": "Một lần mua mà tài khoản bị trừ tiền hai lần.", "label": "transaction_charged_twice"}
+{"text": "Sao giao dịch của tôi bị tính phí gấp đôi?", "label": "transaction_charged_twice"}
+{"text": "Tôi thấy hai khoản trừ giống nhau cho một lần thanh toán.", "label": "transaction_charged_twice"}
+{"text": "Cửa hàng trừ tiền tôi hai lần.", "label": "transaction_charged_twice"}
+{"text": "Tôi được hoàn tiền nhưng chưa thấy tiền về tài khoản.", "label": "Refund_not_showing_up"}
+{"text": "Khoản hoàn tiền của tôi chưa hiện lên.", "label": "Refund_not_showing_up"}
+{"text": "Cửa hàng nói đã hoàn tiền mà tôi chưa nhận được.", "label": "Refund_not_showing_up"}
+{"text": "Bao lâu thì tiền hoàn mới về tài khoản?", "label": "Refund_not_showing_up"}
+{"text": "Tiền hoàn trả vẫn chưa xuất hiện trong sao kê.", "label": "Refund_not_showing_up"}
+{"text": "Tôi có thể rút tiền ở cây ATM nào?", "label": "atm_support"}
+{"text": "Thẻ có dùng được ở mọi máy ATM không?", "label": "atm_support"}
+{"text": "Ở đâu có ATM chấp nhận thẻ của các bạn?", "label": "atm_support"}
+{"text": "Tôi dùng thẻ này rút tiền ở ATM được không?", "label": "atm_support"}
+{"text": "Máy ATM nào hỗ trợ thẻ này?", "label": "atm_support"}
+{"text": "Sao tôi bị tính phí khi thanh toán bằng thẻ?", "label": "card_payment_fee_charged"}
+{"text": "Thanh toán thẻ có phí không?", "label": "card_payment_fee_charged"}
+{"text": "Tôi thấy khoản phí lạ sau khi trả tiền bằng thẻ.", "label": "card_payment_fee_charged"}
+{"text": "Mua hàng bằng thẻ bị thu thêm phí, tại sao?", "label": "card_payment_fee_charged"}
+{"text": "Phí thanh toán bằng thẻ là bao nhiêu?", "label": "card_payment_fee_charged"}
