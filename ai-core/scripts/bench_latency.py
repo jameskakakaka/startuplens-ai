@@ -34,19 +34,25 @@ def percentile(values: list[float], p: float) -> float:
 async def run_pass(client, url, questions, mode, concurrency) -> dict:
     semaphore = asyncio.Semaphore(concurrency)
     latencies: list[float] = []
+    errors: dict[int, int] = {}
 
     async def one(question: str) -> None:
         async with semaphore:
             start = time.perf_counter()
             response = await client.post(url, json={"query": question, "mode": mode, "k": 5})
-            response.raise_for_status()
-            latencies.append((time.perf_counter() - start) * 1000)
+            if response.status_code == 200:
+                latencies.append((time.perf_counter() - start) * 1000)
+            else:  # e.g. 504 when the server-side deadline is exceeded
+                errors[response.status_code] = errors.get(response.status_code, 0) + 1
 
     start = time.perf_counter()
     await asyncio.gather(*(one(q) for q in questions))
     wall = time.perf_counter() - start
+    if not latencies:
+        return {"n": 0, "errors": errors}
     return {
         "n": len(latencies),
+        "errors": errors,
         "p50_ms": round(percentile(latencies, 50), 1),
         "p95_ms": round(percentile(latencies, 95), 1),
         "mean_ms": round(statistics.mean(latencies), 1),
