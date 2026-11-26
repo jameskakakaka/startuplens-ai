@@ -32,6 +32,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -46,3 +47,11 @@ next-env.d.ts
 .windsurf/
 AGENTS.md
 skills-lock.json
+
+# Python (ai-core)
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+ai-core/artifacts/

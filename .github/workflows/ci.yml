@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "refine/**"]
+  pull_request:
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    env:
+      # prisma generate needs a URL to load its config; no DB is contacted.
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run test:run
+
+  ai-core:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ai-core
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv venv --python 3.12
+      # Lightweight deps only: unit tests do not load the embedding model.
+      - run: uv pip install -r requirements-ci.txt
+      - run: .venv/bin/ruff check .
+      - run: .venv/bin/pytest -q -m "not model"

@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Python service has its own linter (ruff).
+    "ai-core/**",
+    "coverage/**",
   ]),
 ]);
 
