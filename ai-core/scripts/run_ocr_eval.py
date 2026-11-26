@@ -36,17 +36,26 @@ def rate(rows: list[dict], key: str) -> float:
 
 
 def main() -> int:
-    import easyocr
+    """--rescore: reuse OCR lines saved in results/ocr_eval.json (extraction-only changes)."""
+    rescore = "--rescore" in sys.argv
+    if rescore:
+        saved = json.loads((ROOT / "results/ocr_eval.json").read_text("utf-8"))
+        cached = {r["file"]: (r["ocr_lines"], r["seconds"]) for r in saved["rows"]}
+    else:
+        import easyocr
 
-    reader = easyocr.Reader(["vi", "en"], gpu=False, verbose=False)
+        reader = easyocr.Reader(["vi", "en"], gpu=False, verbose=False)
     labels = [
         json.loads(x) for x in (ROOT / "data/receipts/labels.jsonl").read_text("utf-8").splitlines()
     ]
     rows = []
     for item in labels:
-        start = time.perf_counter()
-        lines = ocr_lines(reader, str(ROOT / "data/receipts" / item["file"]))
-        seconds = time.perf_counter() - start
+        if rescore:
+            lines, seconds = cached[item["file"]]
+        else:
+            start = time.perf_counter()
+            lines = ocr_lines(reader, str(ROOT / "data/receipts" / item["file"]))
+            seconds = time.perf_counter() - start
         fields = extract_fields(lines)
         try:
             Receipt(**fields)

@@ -3,7 +3,14 @@ from datetime import date
 import pytest
 from pydantic import ValidationError
 
-from startuplens_rag.receipts import Receipt, cer, extract_fields, levenshtein, parse_amount
+from startuplens_rag.receipts import (
+    Receipt,
+    cer,
+    extract_fields,
+    fix_digit_confusions,
+    levenshtein,
+    parse_amount,
+)
 
 
 def test_levenshtein_and_cer():
@@ -15,7 +22,14 @@ def test_levenshtein_and_cer():
 
 @pytest.mark.parametrize(
     "text,expected",
-    [("125.000đ", 125000), ("1,250,000 VND", 1250000), ("229 000", 229000), ("abc", None)],
+    [
+        ("125.000đ", 125000),
+        ("1,250,000 VND", 1250000),
+        ("229 000", 229000),
+        ("abc", None),
+        ("TỔNG CỘNG: 229.OOOđ", 229000),  # letter O read instead of digit 0
+        ("152.0o0đ", 152000),
+    ],
 )
 def test_parse_amount(text, expected):
     assert parse_amount(text) == expected
@@ -43,3 +57,12 @@ def test_invalid_date_is_skipped_and_schema_rejects_missing_total():
     assert fields["date"] is None and fields["total_vnd"] is None
     with pytest.raises(ValidationError):
         Receipt(**fields)
+
+
+def test_fix_digit_confusions_leaves_words_alone():
+    assert fix_digit_confusions("TỔNG CỘNG: 35.0OOđ") == "TỔNG CỘNG: 35.000đ"
+    assert fix_digit_confusions("Cảm ơn quý khách! OK") == "Cảm ơn quý khách! OK"
+
+
+def test_cer_ignores_separator_rules():
+    assert cer("A\nB", "A\n-----\nB") == 0.0

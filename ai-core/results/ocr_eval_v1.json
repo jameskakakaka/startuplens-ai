@@ -1,0 +1,1303 @@
+{
+ "engine": "easyocr",
+ "languages": [
+  "vi",
+  "en"
+ ],
+ "summary": {
+  "clean": {
+   "n": 20,
+   "mean_cer": 0.3212,
+   "merchant_acc_folded": 1.0,
+   "merchant_acc_exact": 0.45,
+   "date_acc": 1.0,
+   "total_acc": 0.0,
+   "all_fields_acc": 0.0,
+   "schema_pass": 0.0,
+   "mean_seconds": 9.9
+  },
+  "noisy": {
+   "n": 20,
+   "mean_cer": 0.4312,
+   "merchant_acc_folded": 0.95,
+   "merchant_acc_exact": 0.0,
+   "date_acc": 1.0,
+   "total_acc": 0.2,
+   "all_fields_acc": 0.2,
+   "schema_pass": 0.2,
+   "mean_seconds": 9.63
+  }
+ },
+ "rows": [
+  {
+   "file": "receipt_00_clean.jpg",
+   "condition": "clean",
+   "seconds": 26.38,
+   "cer": 0.308,
+   "merchant_ok": true,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "CỦA HÀNG ĐIỆN MÁY ĐÔNG Á",
+    "date": "2026-03-19",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "CỬA HÀNG ĐIỆN MÁY ĐÔNG Á",
+    "date": "2026-03-19",
+    "total_vnd": 229000
+   },
+   "ocr_lines": [
+    "CỦA HÀNG ĐIỆN MÁY ĐÔNG Á",
+    "Ngày: 19/03/2026 Giờ: 16.03",
+    "Số HĐ: 76510",
+    "Cơm sườn bì chả x3 150.0o0đ",
+    "Cà phê sữa đá xl 29.000đ",
+    "Bánh mì thịt x2 50.000đ",
+    "TỔNG CỘNG: 229.OOOđ",
+    "Cảm ơn quý khách!"
+   ]
+  },
+  {
+   "file": "receipt_00_noisy.jpg",
+   "condition": "noisy",
+   "seconds": 29.3,
+   "cer": 0.436,
+   "merchant_ok": true,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "CỦA HÀNG ĐIỆN MẢY ĐÔNG A",
+    "date": "2026-03-19",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "CỬA HÀNG ĐIỆN MÁY ĐÔNG Á",
+    "date": "2026-03-19",
+    "total_vnd": 229000
+   },
+   "ocr_lines": [
+    "CỦA HÀNG ĐIỆN MẢY ĐÔNG A",
+    "Ngày: 19/03/2026 Glò: 16,03",
+    "So HĐ: 76510",
+    "Cam suon bi cha *3 150 Oood",
+    "Cà phê sỮa da x1 29.Oood",
+    "Banh mi thit *2 50.o00a",
+    "TONG CỘNG: 229.OOOđ",
+    "Cảm on quỷ khachl"
+   ]
+  },
+  {
+   "file": "receipt_01_clean.jpg",
+   "condition": "clean",
+   "seconds": 17.9,
+   "cer": 0.3364,
+   "merchant_ok": true,
+   "merchant_exact": true,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "NHÀ SÁCH TRI THỨC",
+    "date": "2026-08-03",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "NHÀ SÁCH TRI THỨC",
+    "date": "2026-08-03",
+    "total_vnd": 185000
+   },
+   "ocr_lines": [
+    "NHÀ SÁCH TRI THỨC",
+    "Ngày: 03/08/2026 Giờ: 07:52",
+    "Số HĐ: 84115",
+    "Trà đào cam sả x3 135.000đ",
+    "Bánh mì thịt x2 50.000đ",
+    "TỔNG CỘNG: 185.OOOđ",
+    "Cảm ơn quý khách!"
+   ]
+  },
+  {
+   "file": "receipt_01_noisy.jpg",
+   "condition": "noisy",
+   "seconds": 20.69,
+   "cer": 0.447,
+   "merchant_ok": true,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "NHÀ SÁCH TRI THÚC",
+    "date": "2026-08-03",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "NHÀ SÁCH TRI THỨC",
+    "date": "2026-08-03",
+    "total_vnd": 185000
+   },
+   "ocr_lines": [
+    "NHÀ SÁCH TRI THÚC",
+    "Ngày: 03/08/2026 Giò: 07.52",
+    "5o HĐ; 84115",
+    "Tra dao cam 5à *3 135.OOOd",
+    "Bảnh mì thit *2 50.OOOá",
+    "TỔNG CỘNG: 185.OOOđ",
+    "Cảm on quý khách!"
+   ]
+  },
+  {
+   "file": "receipt_02_clean.jpg",
+   "condition": "clean",
+   "seconds": 34.34,
+   "cer": 0.2928,
+   "merchant_ok": true,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "CƠM TẤM SÀI GÒN XUA",
+    "date": "2026-02-01",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "CƠM TẤM SÀI GÒN XƯA",
+    "date": "2026-02-01",
+    "total_vnd": 152000
+   },
+   "ocr_lines": [
+    "CƠM TẤM SÀI GÒN XUA",
+    "Ngày: 01/02/2026 Giờ: 13.09",
+    "Số HĐ: 80868",
+    "Bánh flan xl 15.000đ",
+    "Bút bi xanh x3 18.000đ",
+    "Cà phê sữa đá xl 29.000đ",
+    "Trà đào cam sả x2 90.000đ",
+    "TỔNG CỘNG: 152.OOOđ",
+    "Cảm ơn quý khách!"
+   ]
+  },
+  {
+   "file": "receipt_02_noisy.jpg",
+   "condition": "noisy",
+   "seconds": 18.38,
+   "cer": 0.4411,
+   "merchant_ok": true,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "COM TẨM SAI GON XUA",
+    "date": "2026-02-01",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "CƠM TẤM SÀI GÒN XƯA",
+    "date": "2026-02-01",
+    "total_vnd": 152000
+   },
+   "ocr_lines": [
+    "COM TẨM SAI GON XUA",
+    "Ngay: 01/02/2026 Gia: 13.09",
+    "5o HĐ: 80868",
+    "Banh flan x1 15 OOod",
+    "Bủt bl Xanh *3 18 DoOd",
+    "Cà phe sửa đá xl 29OOod",
+    "Tra đào cam sa x2 90.OoOd",
+    "TỖNG CỘNG; 152.0o0đ",
+    "Cm on quý khachl"
+   ]
+  },
+  {
+   "file": "receipt_03_clean.jpg",
+   "condition": "clean",
+   "seconds": 10.23,
+   "cer": 0.344,
+   "merchant_ok": true,
+   "merchant_exact": true,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "VĂN PHÒNG PHẨM HƯỚNG DƯƠNG",
+    "date": "2026-04-03",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "VĂN PHÒNG PHẨM HƯỚNG DƯƠNG",
+    "date": "2026-04-03",
+    "total_vnd": 73000
+   },
+   "ocr_lines": [
+    "VĂN PHÒNG PHẨM HƯỚNG DƯƠNG",
+    "Ngày: 03/04/2026 Giờ: 12.06",
+    "Số HĐ: 81793",
+    "Bánh flan x3 45.000đ",
+    "Pin tiểu AA xl 28.000đ",
+    "TỔNG CỘNG: 73.OOOđ",
+    "Cảm ơn quý khách!"
+   ]
+  },
+  {
+   "file": "receipt_03_noisy.jpg",
+   "condition": "noisy",
+   "seconds": 10.72,
+   "cer": 0.4312,
+   "merchant_ok": true,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "VẲN PHÒNG PHẢM HUONG DUONG",
+    "date": "2026-04-03",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "VĂN PHÒNG PHẨM HƯỚNG DƯƠNG",
+    "date": "2026-04-03",
+    "total_vnd": 73000
+   },
+   "ocr_lines": [
+    "VẲN PHÒNG PHẢM HUONG DUONG",
+    "Ngày: 03/04/2026 Gio: 12.06",
+    "5o HĐ: 81793",
+    "Bánh flan x3 45.Oood",
+    "Pin tieu AA *1 28.OOOd",
+    "TỔNG CỘNG: 73.0O0đ",
+    "Cam on quý kháchI"
+   ]
+  },
+  {
+   "file": "receipt_04_clean.jpg",
+   "condition": "clean",
+   "seconds": 6.71,
+   "cer": 0.3455,
+   "merchant_ok": true,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "cÀ PHÊ SÁNG SỚM",
+    "date": "2026-11-13",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "CÀ PHÊ SÁNG SỚM",
+    "date": "2026-11-13",
+    "total_vnd": 205000
+   },
+   "ocr_lines": [
+    "cÀ PHÊ SÁNG SỚM",
+    "Ngày: 13/11/2026 Giờ: 19.20",
+    "Số HĐ: 71027",
+    "Khẩu trang y tế x3 105.000đ",
+    "Cơm sườn bì chả x2 100.0o0đ",
+    "TỔNG CỘNG: 205.OOOđ",
+    "Cảm ơn quý khách!"
+   ]
+  },
+  {
+   "file": "receipt_04_noisy.jpg",
+   "condition": "noisy",
+   "seconds": 3.48,
+   "cer": 0.4318,
+   "merchant_ok": true,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": true,
+   "schema_ok": true,
+   "schema_error": "",
+   "predicted": {
+    "merchant": "CA PHÊ SẢNG SOM",
+    "date": "2026-11-13",
+    "total_vnd": 205000
+   },
+   "truth": {
+    "merchant": "CÀ PHÊ SÁNG SỚM",
+    "date": "2026-11-13",
+    "total_vnd": 205000
+   },
+   "ocr_lines": [
+    "CA PHÊ SẢNG SOM",
+    "Ngay: 13/11/2026 Gia: 19.20",
+    "Sỗ HĐ: 71027",
+    "Khẩu trang y tế x3 105 Oood",
+    "Com suon bi cha *2 100 0ood",
+    "TỔNG CỘNG: 205.000đ",
+    "Cam on quý khach!"
+   ]
+  },
+  {
+   "file": "receipt_05_clean.jpg",
+   "condition": "clean",
+   "seconds": 4.81,
+   "cer": 0.3484,
+   "merchant_ok": true,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "CỦA HÀNG ĐIỆN MÁY ĐÔNG Á",
+    "date": "2026-06-03",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "CỬA HÀNG ĐIỆN MÁY ĐÔNG Á",
+    "date": "2026-06-03",
+    "total_vnd": 145000
+   },
+   "ocr_lines": [
+    "CỦA HÀNG ĐIỆN MÁY ĐÔNG Á",
+    "Ngày: 03/06/2026 Giờ: 11.33",
+    "Số HĐ: 74895",
+    "Nước suối xl 10.0o0đ",
+    "Trà đào cam sả x3 135.000đ",
+    "TỔNG CỘNG: 145.OOOđ",
+    "Cảm ơn quý khách!"
+   ]
+  },
+  {
+   "file": "receipt_05_noisy.jpg",
+   "condition": "noisy",
+   "seconds": 6.41,
+   "cer": 0.4434,
+   "merchant_ok": false,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "CỬA HÀNG ĐIỆN MẢY ĐMNG Á",
+    "date": "2026-06-03",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "CỬA HÀNG ĐIỆN MÁY ĐÔNG Á",
+    "date": "2026-06-03",
+    "total_vnd": 145000
+   },
+   "ocr_lines": [
+    "CỬA HÀNG ĐIỆN MẢY ĐMNG Á",
+    "Ngày 03/06/2026 Gio; 11.33",
+    "So HĐ: 74895",
+    "Nuoc SUỖỈ x1 10.OOod",
+    "Trà dào cam sả *3 135 Oooa",
+    "TỔNG CỘNG: 145.OOOd",
+    "Cảm an quý khách!"
+   ]
+  },
+  {
+   "file": "receipt_06_clean.jpg",
+   "condition": "clean",
+   "seconds": 7.42,
+   "cer": 0.2846,
+   "merchant_ok": true,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "TRÀ SỮA MÂY HỔNG",
+    "date": "2026-05-28",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "TRÀ SỮA MÂY HỒNG",
+    "date": "2026-05-28",
+    "total_vnd": 125000
+   },
+   "ocr_lines": [
+    "TRÀ SỮA MÂY HỔNG",
+    "Ngày: 28/05/2026 Giờ: 13.02",
+    "Số HĐ: 97584",
+    "Bánh mì thịt xl 25.000đ",
+    "Pin tiểu AA x2 56.000đ",
+    "Sữa tươi không đường x1 32.000đ",
+    "Bút bi xanh x2 12.000đ",
+    "TỔNG CỘNG: 125.OOOđ",
+    "Cảm ơn quý khách!"
+   ]
+  },
+  {
+   "file": "receipt_06_noisy.jpg",
+   "condition": "noisy",
+   "seconds": 7.06,
+   "cer": 0.4045,
+   "merchant_ok": true,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "TRA SỮA MÂY HỔNG",
+    "date": "2026-05-28",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "TRÀ SỮA MÂY HỒNG",
+    "date": "2026-05-28",
+    "total_vnd": 125000
+   },
+   "ocr_lines": [
+    "TRA SỮA MÂY HỔNG",
+    "Ngày: 28/05/2026 Giờ: 13,02",
+    "So HĐ; 97584",
+    "Banh mì thịt x1 25.O0Od",
+    "Pln tieu AA X2 56 Oooa",
+    "Sua tuoi không duong X1 32.Oooa",
+    "Bút bi xanh *2 12 Oood",
+    "TỔNG CỘNG; 125.OOOđ",
+    "Cảm on quý khách!"
+   ]
+  },
+  {
+   "file": "receipt_07_clean.jpg",
+   "condition": "clean",
+   "seconds": 4.02,
+   "cer": 0.3191,
+   "merchant_ok": true,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "CƠM TẤM SÀI GÒN XUA",
+    "date": "2026-06-10",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "CƠM TẤM SÀI GÒN XƯA",
+    "date": "2026-06-10",
+    "total_vnd": 122000
+   },
+   "ocr_lines": [
+    "CƠM TẤM SÀI GÒN XUA",
+    "Ngày: 10/06/2026 Giờ: 08.53",
+    "Số HĐ: 22267",
+    "Pin tiểu AA x2 56.000đ",
+    "Vở kẻ ngang x3 36.000đ",
+    "Bánh flan x2 30.000đ",
+    "TỔNG CỘNG: 122.OOOđ",
+    "Cảm ơn quý khách!"
+   ]
+  },
+  {
+   "file": "receipt_07_noisy.jpg",
+   "condition": "noisy",
+   "seconds": 5.38,
+   "cer": 0.4298,
+   "merchant_ok": true,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "COM TẨM SÀI GÒN XUA",
+    "date": "2026-06-10",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "CƠM TẤM SÀI GÒN XƯA",
+    "date": "2026-06-10",
+    "total_vnd": 122000
+   },
+   "ocr_lines": [
+    "COM TẨM SÀI GÒN XUA",
+    "Ngày: 10/06/2026 Gio: 08.53",
+    "Sỗ HĐ: 22267",
+    "Pin tếu AA *2 56.oood",
+    "Vở ke ngang *3 26 OoOd",
+    "Bánh flan x2 30 Oood",
+    "TỔNG CỘNG: 122.OOOđ",
+    "Cam on quỷ khách!"
+   ]
+  },
+  {
+   "file": "receipt_08_clean.jpg",
+   "condition": "clean",
+   "seconds": 5.65,
+   "cer": 0.2824,
+   "merchant_ok": true,
+   "merchant_exact": true,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "NHÀ THUỐC AN KHANG",
+    "date": "2026-02-01",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "NHÀ THUỐC AN KHANG",
+    "date": "2026-02-01",
+    "total_vnd": 356000
+   },
+   "ocr_lines": [
+    "NHÀ THUỐC AN KHANG",
+    "Ngày: 01/02/2026 Giờ: 12.01",
+    "Số HĐ: 70515",
+    "Pin tiểu AA x2 56.000đ",
+    "Phở bò tái x3 165.000đ",
+    "Bánh flan x2 30.000đ",
+    "Khẩu trang y tế x3 105.000đ",
+    "TỔNG CỘNG: 356.OOOđ",
+    "Cảm ơn quý khách!"
+   ]
+  },
+  {
+   "file": "receipt_08_noisy.jpg",
+   "condition": "noisy",
+   "seconds": 5.12,
+   "cer": 0.374,
+   "merchant_ok": true,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": true,
+   "schema_ok": true,
+   "schema_error": "",
+   "predicted": {
+    "merchant": "NHÀ THUOC AN KHANG",
+    "date": "2026-02-01",
+    "total_vnd": 356000
+   },
+   "truth": {
+    "merchant": "NHÀ THUỐC AN KHANG",
+    "date": "2026-02-01",
+    "total_vnd": 356000
+   },
+   "ocr_lines": [
+    "NHÀ THUOC AN KHANG",
+    "Ngày: 01/02/2026 Giò: 12.01",
+    "Só HĐ: 70515",
+    "Pin teu AA X2 56.Oooa",
+    "Pho bo tai x3 165.Oo0d",
+    "Bánh flan x2 30.oooa",
+    "Khau trang y tế x3 105.0o0d",
+    "TÔNG CỘNG: 356.000đ",
+    "Cảm on quỷ khach!"
+   ]
+  },
+  {
+   "file": "receipt_09_clean.jpg",
+   "condition": "clean",
+   "seconds": 3.48,
+   "cer": 0.3519,
+   "merchant_ok": true,
+   "merchant_exact": true,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "NHÀ THUỐC AN KHANG",
+    "date": "2026-09-10",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "NHÀ THUỐC AN KHANG",
+    "date": "2026-09-10",
+    "total_vnd": 210000
+   },
+   "ocr_lines": [
+    "NHÀ THUỐC AN KHANG",
+    "Ngày: 10/09/2026 Giờ: 10.25",
+    "Số HĐ: 61242",
+    "Trà đào cam sả xl 45.0o0đ",
+    "Phở bò tái x3 165.000đ",
+    "TỔNG CỘNG: 210.OOOđ",
+    "Cảm ơn quý khách!"
+   ]
+  },
+  {
+   "file": "receipt_09_noisy.jpg",
+   "condition": "noisy",
+   "seconds": 3.99,
+   "cer": 0.4583,
+   "merchant_ok": true,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "NHẢ THUỖC AN KHANG",
+    "date": "2026-09-10",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "NHÀ THUỐC AN KHANG",
+    "date": "2026-09-10",
+    "total_vnd": 210000
+   },
+   "ocr_lines": [
+    "NHẢ THUỖC AN KHANG",
+    "Ngày 10/09/2026 Gia: 10.25",
+    "5ó HĐ: 61242",
+    "Trà dao cam sa *l 45Oood",
+    "Phở bò tei *3 165,oooa",
+    "TỎNG CỘNG: 210.00Ođ",
+    "Cam on quỷ khách!"
+   ]
+  },
+  {
+   "file": "receipt_10_clean.jpg",
+   "condition": "clean",
+   "seconds": 5.9,
+   "cer": 0.3074,
+   "merchant_ok": true,
+   "merchant_exact": true,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "NHÀ THUỐC AN KHANG",
+    "date": "2026-03-27",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "NHÀ THUỐC AN KHANG",
+    "date": "2026-03-27",
+    "total_vnd": 235000
+   },
+   "ocr_lines": [
+    "NHÀ THUỐC AN KHANG",
+    "Ngày: 27/03/2026 Giờ: 11.45",
+    "Số HĐ: 64433",
+    "Bút bi xanh xl 6.000đ",
+    "Sữa tươi không đường x2 64.000đ",
+    "Phở bò tái x3 165.000đ",
+    "TỔNG CỘNG: 235.OOOđ",
+    "Cảm ơn quý khách!"
+   ]
+  },
+  {
+   "file": "receipt_10_noisy.jpg",
+   "condition": "noisy",
+   "seconds": 4.53,
+   "cer": 0.3975,
+   "merchant_ok": true,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "NHÀ THUỔC AN KHANG",
+    "date": "2026-03-27",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "NHÀ THUỐC AN KHANG",
+    "date": "2026-03-27",
+    "total_vnd": 235000
+   },
+   "ocr_lines": [
+    "NHÀ THUỔC AN KHANG",
+    "Ngày: 27/03/2026 Gio: 11.45",
+    "Sổ HĐ: 64433",
+    "Bút bí xanh x1 6.oood",
+    "Sữa tuơi không duong x2 64.Oood",
+    "Pho bo tai X3 165.OOod",
+    "TỔNG CỘNG: 235.0o0đ",
+    "Cảm an quý khách!"
+   ]
+  },
+  {
+   "file": "receipt_11_clean.jpg",
+   "condition": "clean",
+   "seconds": 4.71,
+   "cer": 0.3571,
+   "merchant_ok": true,
+   "merchant_exact": true,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "NHÀ SÁCH TRI THỨC",
+    "date": "2026-04-29",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "NHÀ SÁCH TRI THỨC",
+    "date": "2026-04-29",
+    "total_vnd": 35000
+   },
+   "ocr_lines": [
+    "NHÀ SÁCH TRI THỨC",
+    "Ngày: 29/04/2026 Giờ: 17:14",
+    "Số HĐ: 11581",
+    "Bánh mì thịt xl 25.000đ",
+    "Nước suối xl 10.000đ",
+    "TỔNG CỘNG: 35.OOOđ",
+    "Cảm ơn quý khách!"
+   ]
+  },
+  {
+   "file": "receipt_11_noisy.jpg",
+   "condition": "noisy",
+   "seconds": 5.64,
+   "cer": 0.4857,
+   "merchant_ok": true,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "NHA SACH TRI THÚC",
+    "date": "2026-04-29",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "NHÀ SÁCH TRI THỨC",
+    "date": "2026-04-29",
+    "total_vnd": 35000
+   },
+   "ocr_lines": [
+    "NHA SACH TRI THÚC",
+    "Ngay: 29/04/2026 Gio: 17.14",
+    "58 HĐ: 11581",
+    "Banh mi thit x1 25.OoOd",
+    "Nuoc sUổí *l 10 OoOd",
+    "TONG CỘNG: 35.0OOđ",
+    "Cam on quỷ khách!"
+   ]
+  },
+  {
+   "file": "receipt_12_clean.jpg",
+   "condition": "clean",
+   "seconds": 5.44,
+   "cer": 0.3083,
+   "merchant_ok": true,
+   "merchant_exact": true,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "SIÊU THỊ MINI HÒA BÌNH",
+    "date": "2026-05-15",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "SIÊU THỊ MINI HÒA BÌNH",
+    "date": "2026-05-15",
+    "total_vnd": 125000
+   },
+   "ocr_lines": [
+    "SIÊU THỊ MINI HÒA BÌNH",
+    "Ngày: 15/05/2026 Giờ: 16.20",
+    "Số HĐ: 26448",
+    "Cà phê sữa đá x3 87.000đ",
+    "Nước suối x2 20.000đ",
+    "Bút bi xanh x3 18.000đ",
+    "TỔNG CỘNG: 125.OOOđ",
+    "Cảm ơn quý khách!"
+   ]
+  },
+  {
+   "file": "receipt_12_noisy.jpg",
+   "condition": "noisy",
+   "seconds": 4.86,
+   "cer": 0.4167,
+   "merchant_ok": true,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "SIÊU THỊ MINI HOA BINH",
+    "date": "2026-05-15",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "SIÊU THỊ MINI HÒA BÌNH",
+    "date": "2026-05-15",
+    "total_vnd": 125000
+   },
+   "ocr_lines": [
+    "SIÊU THỊ MINI HOA BINH",
+    "Ngày: 15/05/2026 Gio: 16.20",
+    "S6 HĐ: 26448",
+    "Ca phẻ sua đá *3 87 oood",
+    "Nuóc suoi x2 20.OOOd",
+    "Bút bi xanh x3 18.OOOd",
+    "TỔNG CỘNG: 125.OO0đ",
+    "Cam on quý khach!"
+   ]
+  },
+  {
+   "file": "receipt_13_clean.jpg",
+   "condition": "clean",
+   "seconds": 5.57,
+   "cer": 0.3028,
+   "merchant_ok": true,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "CƠM TẤM SÀI GÒN XUA",
+    "date": "2026-01-28",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "CƠM TẤM SÀI GÒN XƯA",
+    "date": "2026-01-28",
+    "total_vnd": 176000
+   },
+   "ocr_lines": [
+    "CƠM TẤM SÀI GÒN XUA",
+    "Ngày: 28/01/2026 Giờ: 08.30",
+    "Số HĐ: 93137",
+    "Cơm sườn bì chả x2 100.O00đ",
+    "Sữa tươi không đường x2 64.000đ",
+    "Bút bi xanh x2 12.000đ",
+    "TỔNG CỘNG: 176.OOOđ",
+    "Cảm ơn quý khách!"
+   ]
+  },
+  {
+   "file": "receipt_13_noisy.jpg",
+   "condition": "noisy",
+   "seconds": 7.78,
+   "cer": 0.4542,
+   "merchant_ok": true,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "COM TẤM SÀI GON XUA",
+    "date": "2026-01-28",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "CƠM TẤM SÀI GÒN XƯA",
+    "date": "2026-01-28",
+    "total_vnd": 176000
+   },
+   "ocr_lines": [
+    "COM TẤM SÀI GON XUA",
+    "Ngay; 28/01/2026 Gio: 08.30",
+    "56 HĐ. 92137",
+    "Com suon bi cha *2 100 Oooa",
+    "Sua tui khòng đuong *2 64.OoOd",
+    "Bút bl xanh x2 12 00Od",
+    "TONG CỌNG: 176.0O0đ",
+    "Cam on quỷ khach!"
+   ]
+  },
+  {
+   "file": "receipt_14_clean.jpg",
+   "condition": "clean",
+   "seconds": 6.98,
+   "cer": 0.3248,
+   "merchant_ok": true,
+   "merchant_exact": true,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "NHÀ THUỐC AN KHANG",
+    "date": "2026-04-17",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "NHÀ THUỐC AN KHANG",
+    "date": "2026-04-17",
+    "total_vnd": 67000
+   },
+   "ocr_lines": [
+    "NHÀ THUỐC AN KHANG",
+    "Ngày: 17/04/2026 Giờ: 07.36",
+    "Số HĐ: 29826",
+    "Nước suối x3 30.000đ",
+    "Bánh mì thịt xl 25.000đ",
+    "Vở kẻ ngang xl 12.000đ",
+    "TỔNG CỘNG: 67.OOOđ",
+    "Cảm ơn quý khách!"
+   ]
+  },
+  {
+   "file": "receipt_14_noisy.jpg",
+   "condition": "noisy",
+   "seconds": 7.54,
+   "cer": 0.4359,
+   "merchant_ok": true,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "NHA THUOC AN KHANG",
+    "date": "2026-04-17",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "NHÀ THUỐC AN KHANG",
+    "date": "2026-04-17",
+    "total_vnd": 67000
+   },
+   "ocr_lines": [
+    "NHA THUOC AN KHANG",
+    "Ngay: 17/04/2026 Giò: 07.36",
+    "So HĐ: 29826",
+    "Nuoc suoi *3 30.oo0d",
+    "Banh mi thit x1 25 OOOa",
+    "Vo ke ngang xl 12.O008",
+    "TONG CỘNG: 67.O00đ",
+    "Cam on quý khech'"
+   ]
+  },
+  {
+   "file": "receipt_15_clean.jpg",
+   "condition": "clean",
+   "seconds": 7.56,
+   "cer": 0.3408,
+   "merchant_ok": true,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "CỦA HÀNG ĐIỆN MÁY ĐÔNG Á",
+    "date": "2026-11-11",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "CỬA HÀNG ĐIỆN MÁY ĐÔNG Á",
+    "date": "2026-11-11",
+    "total_vnd": 165000
+   },
+   "ocr_lines": [
+    "CỦA HÀNG ĐIỆN MÁY ĐÔNG Á",
+    "Ngày: 11/11/2026 Giờ: 09.40",
+    "Số HĐ: 43063",
+    "Bánh mì thịt x3 75.000đ",
+    "Trà đào cam sả x2 90.0o0đ",
+    "TỔNG CỘNG: 165.OOOđ",
+    "Cảm ơn quý khách!"
+   ]
+  },
+  {
+   "file": "receipt_15_noisy.jpg",
+   "condition": "noisy",
+   "seconds": 11.01,
+   "cer": 0.4529,
+   "merchant_ok": true,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "CỦA HẢNG ĐIỆN MÁY ĐỔNG Á",
+    "date": "2026-11-11",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "CỬA HÀNG ĐIỆN MÁY ĐÔNG Á",
+    "date": "2026-11-11",
+    "total_vnd": 165000
+   },
+   "ocr_lines": [
+    "CỦA HẢNG ĐIỆN MÁY ĐỔNG Á",
+    "Ngay: 11/11/2026 Gio; 09,40",
+    "56 HĐ: 43063",
+    "Bánh mì thjt *3 75.oood",
+    "Trà đao cam sả *Z 90,Oood",
+    "TỔNG CỘNG: 165.OOOđ",
+    "Cảrn un quý khach'"
+   ]
+  },
+  {
+   "file": "receipt_16_clean.jpg",
+   "condition": "clean",
+   "seconds": 7.59,
+   "cer": 0.3348,
+   "merchant_ok": true,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "CỦA HÀNG ĐIỆN MÁY ĐÔNG Á",
+    "date": "2026-08-31",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "CỬA HÀNG ĐIỆN MÁY ĐÔNG Á",
+    "date": "2026-08-31",
+    "total_vnd": 120000
+   },
+   "ocr_lines": [
+    "CỦA HÀNG ĐIỆN MÁY ĐÔNG Á",
+    "Ngày: 31/08/2026 Giờ: 14.19",
+    "Số HĐ: 21257",
+    "Bánh mì thịt x2 50.000đ",
+    "Khẩu trang y tế x2 70.000đ",
+    "TỔNG CỘNG: 120.OOOđ",
+    "Cảm ơn quý khách!"
+   ]
+  },
+  {
+   "file": "receipt_16_noisy.jpg",
+   "condition": "noisy",
+   "seconds": 9.59,
+   "cer": 0.4152,
+   "merchant_ok": true,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "CUA HANG ĐIỆN MÁY ĐÒNG Á",
+    "date": "2026-08-31",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "CỬA HÀNG ĐIỆN MÁY ĐÔNG Á",
+    "date": "2026-08-31",
+    "total_vnd": 120000
+   },
+   "ocr_lines": [
+    "CUA HANG ĐIỆN MÁY ĐÒNG Á",
+    "Ngày: 31/08/2026 Gio: 14.19",
+    "S6 HĐ: 21257",
+    "Banh mì thit >2 50 Oood",
+    "Khou trang y té *2 70.0ood",
+    "TỔNG CỘNG; 120.0o0đ",
+    "Cảm on quý khách!"
+   ]
+  },
+  {
+   "file": "receipt_17_clean.jpg",
+   "condition": "clean",
+   "seconds": 10.06,
+   "cer": 0.3133,
+   "merchant_ok": true,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "CỦA HÀNG ĐIỆN MÁY ĐÔNG Á",
+    "date": "2026-05-16",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "CỬA HÀNG ĐIỆN MÁY ĐÔNG Á",
+    "date": "2026-05-16",
+    "total_vnd": 134000
+   },
+   "ocr_lines": [
+    "CỦA HÀNG ĐIỆN MÁY ĐÔNG Á",
+    "Ngày: 16/05/2026 Giờ: 12.09",
+    "Số HĐ: 81194",
+    "Pin tiểu AA xl 28.000đ",
+    "Nước suối xl 10.000đ",
+    "Sữa tươi không đuờng x3 96.000đ",
+    "TỔNG CỘNG: 134.OOOđ",
+    "Cảm ơn quý khách!"
+   ]
+  },
+  {
+   "file": "receipt_17_noisy.jpg",
+   "condition": "noisy",
+   "seconds": 10.24,
+   "cer": 0.3976,
+   "merchant_ok": true,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": true,
+   "schema_ok": true,
+   "schema_error": "",
+   "predicted": {
+    "merchant": "CỬA HẢNG ĐIỆN MÁY ĐỖNG Á",
+    "date": "2026-05-16",
+    "total_vnd": 134000
+   },
+   "truth": {
+    "merchant": "CỬA HÀNG ĐIỆN MÁY ĐÔNG Á",
+    "date": "2026-05-16",
+    "total_vnd": 134000
+   },
+   "ocr_lines": [
+    "CỬA HẢNG ĐIỆN MÁY ĐỖNG Á",
+    "Ngày: 16/05/2026 Gia: 12.09",
+    "Sỗ HĐ: 81194",
+    "Pin tiẻu AA xl 28,0000",
+    "Nuoc su6ỉ *1 10 Oood",
+    "Sữa tuai không đuong x3 96.ooođ",
+    "TỔNG CỘNG: 134.000đ",
+    "Càm on quỷ khách!"
+   ]
+  },
+  {
+   "file": "receipt_18_clean.jpg",
+   "condition": "clean",
+   "seconds": 12.1,
+   "cer": 0.2708,
+   "merchant_ok": true,
+   "merchant_exact": true,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "VĂN PHÒNG PHẨM HƯỚNG DƯƠNG",
+    "date": "2026-06-02",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "VĂN PHÒNG PHẨM HƯỚNG DƯƠNG",
+    "date": "2026-06-02",
+    "total_vnd": 203000
+   },
+   "ocr_lines": [
+    "VĂN PHÒNG PHẨM HƯỚNG DƯƠNG",
+    "Ngày: 02/06/2026 Giờ: 15.49",
+    "Số HĐ: 75889",
+    "Bánh mì thịt xl 25.000đ",
+    "Phở bò tái x2 110.000đ",
+    "Sữa tươi không đường x1 32.000đ",
+    "Vở kẻ ngang x3 36.000đ",
+    "TỔNG CỘNG: 203.OOOđ",
+    "Cảm ơn quý khách!"
+   ]
+  },
+  {
+   "file": "receipt_18_noisy.jpg",
+   "condition": "noisy",
+   "seconds": 12.27,
+   "cer": 0.4188,
+   "merchant_ok": true,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": true,
+   "schema_ok": true,
+   "schema_error": "",
+   "predicted": {
+    "merchant": "VẲN PHONG PHẨM HUỞNG DUONG",
+    "date": "2026-06-02",
+    "total_vnd": 203000
+   },
+   "truth": {
+    "merchant": "VĂN PHÒNG PHẨM HƯỚNG DƯƠNG",
+    "date": "2026-06-02",
+    "total_vnd": 203000
+   },
+   "ocr_lines": [
+    "VẲN PHONG PHẨM HUỞNG DUONG",
+    "Ngay: 02/06/2026 Gio: 15,49",
+    "Sỗ HĐ: 75889",
+    "Banh mi thit x1 25.Oood",
+    "Phơ bo tai X2 110.OoOd",
+    "Sửa tưai không duong xl 32 OoOd",
+    "Vo ke ngang x3 36 OoOd",
+    "TONG CỘNG: 203.000đ",
+    "Cam on quỷ khách!"
+   ]
+  },
+  {
+   "file": "receipt_19_clean.jpg",
+   "condition": "clean",
+   "seconds": 11.16,
+   "cer": 0.3502,
+   "merchant_ok": true,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "CƠM TẤM SÀI GÒN XUA",
+    "date": "2026-04-10",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "CƠM TẤM SÀI GÒN XƯA",
+    "date": "2026-04-10",
+    "total_vnd": 141000
+   },
+   "ocr_lines": [
+    "CƠM TẤM SÀI GÒN XUA",
+    "Ngày: 10/04/2026 Giờ: 14.22",
+    "Số HĐ: 13798",
+    "Bút bi xanh xl 6.000đ",
+    "Trà đào cam sả x3 135.000đ",
+    "TỔNG CỘNG: 141.OOOđ",
+    "Cảm ơn quý khách!"
+   ]
+  },
+  {
+   "file": "receipt_19_noisy.jpg",
+   "condition": "noisy",
+   "seconds": 8.69,
+   "cer": 0.4516,
+   "merchant_ok": true,
+   "merchant_exact": false,
+   "date_ok": true,
+   "total_ok": false,
+   "schema_ok": false,
+   "schema_error": "total_vnd",
+   "predicted": {
+    "merchant": "COM TĂM SÀI GÒN XUA",
+    "date": "2026-04-10",
+    "total_vnd": null
+   },
+   "truth": {
+    "merchant": "CƠM TẤM SÀI GÒN XƯA",
+    "date": "2026-04-10",
+    "total_vnd": 141000
+   },
+   "ocr_lines": [
+    "COM TĂM SÀI GÒN XUA",
+    "Ngay 10/04/2026 Gio: 14.22",
+    "Sổ HĐ: 13798",
+    "Bút bi xanb *1 6.Oooa",
+    "Trà dao cam 56 X3 135 Oood",
+    "TỔNG CỘNG: 141.OO0đ",
+    "Cam on quỷ khách!"
+   ]
+  }
+ ]
+}

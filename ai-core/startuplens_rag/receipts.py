@@ -63,9 +63,26 @@ def _fold(text: str) -> str:
     return strip_diacritics(text).lower()
 
 
+_LETTER_O_NEAR_DIGIT = re.compile(r"(?<=[\d.,])[Oo]|[Oo](?=[\d.,]?\d)")
+
+
+def fix_digit_confusions(text: str) -> str:
+    """OCR often reads the digit 0 as the letter O in bold fonts: '229.OOOđ'.
+
+    Replace O/o only when it touches a digit or a thousands separator, and
+    repeat until stable so runs like 'OOO' convert left to right.
+    Words such as 'CỘNG' or 'Ngày' are untouched.
+    """
+    while True:
+        fixed = _LETTER_O_NEAR_DIGIT.sub("0", text)
+        if fixed == text:
+            return fixed
+        text = fixed
+
+
 def parse_amount(text: str) -> int | None:
     """'125.000đ' -> 125000. Vietnamese uses '.' (or ',') as thousands separator."""
-    match = _AMOUNT.search(text)
+    match = _AMOUNT.search(fix_digit_confusions(text))
     if not match:
         return None
     return int(re.sub(r"[.,\s]", "", match.group(1)))
@@ -113,8 +130,13 @@ def levenshtein(a: str, b: str) -> int:
     return previous[-1]
 
 
+def strip_separator_lines(text: str) -> str:
+    """Drop decorative rules like '-----' that carry no information."""
+    return "\n".join(line for line in text.split("\n") if line.strip(" -=_*"))
+
+
 def cer(predicted: str, reference: str) -> float:
     """Character error rate = edit distance / reference length (NFC, spaces collapsed)."""
-    ref = " ".join(normalize(reference).split())
+    ref = " ".join(normalize(strip_separator_lines(reference)).split())
     hyp = " ".join(normalize(predicted).split())
     return levenshtein(hyp, ref) / max(1, len(ref))
