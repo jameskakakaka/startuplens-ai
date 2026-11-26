@@ -31,7 +31,7 @@ CHUNKING = os.getenv("CHUNKING", "section")
 ENABLE_RERANK = os.getenv("ENABLE_RERANK", "1") == "1"
 # Top-1 re-ranker score below which we answer "not found".
 # Value from results/ablation.json (see README, "Abstention").
-ABSTAIN_THRESHOLD = float(os.getenv("ABSTAIN_THRESHOLD", "0.0"))
+ABSTAIN_THRESHOLD = float(os.getenv("ABSTAIN_THRESHOLD", "-0.47"))
 
 log = logging.getLogger("startuplens_rag")
 logging.basicConfig(level=logging.INFO, format="%(message)s")
@@ -72,11 +72,19 @@ async def lifespan(app: FastAPI):
     start = time.perf_counter()
     chunks = chunk_corpus(load_corpus(ROOT / "data" / "corpus"), CHUNKING)
     reranker = CrossEncoderReranker() if ENABLE_RERANK else None
-    app.state.retriever = Retriever(
-        chunks, embedder=E5Embedder(cache_dir=ROOT / "artifacts"), reranker=reranker
-    )
+    embedder = E5Embedder(cache_dir=ROOT / "artifacts")
+    app.state.retriever = Retriever(chunks, embedder=embedder, reranker=reranker)
+
+    # Warm up BEFORE accepting traffic. Passage vectors may come from the disk
+    # cache, in which case the model was never loaded; without this, the first
+    # request paid ~6 s of model loading and could hit the 10 s timeout.
+    embedder.embed_query("warm up")
+    embedder.embed_query.cache_clear()
     if reranker:
-        reranker.scores("warm up", ["warm up"])
+        # A full-size batch: a tiny one does not trigger the allocations and
+        # kernel selection that the first real 20-pair batch would (~10 s).
+        sample = [c.embed_text for c in chunks[: app.state.retriever.candidates]]
+        reranker.scores("warm up the re-ranker", sample)
     log.info('{"event": "startup", "chunks": %d, "ms": %.0f}', len(chunks),
              (time.perf_counter() - start) * 1000)
     yield
