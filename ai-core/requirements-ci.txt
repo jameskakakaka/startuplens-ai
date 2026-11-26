@@ -1,0 +1,8 @@
+# Lightweight set for CI: no torch, no model downloads.
+numpy==2.*
+faiss-cpu==1.*
+pydantic==2.*
+fastapi==0.*
+httpx==0.*
+pytest==8.*
+ruff==0.*

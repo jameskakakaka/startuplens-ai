@@ -1,0 +1,21 @@
+[project]
+name = "startuplens-rag"
+version = "0.1.0"
+description = "Hybrid retrieval (BM25 + multilingual-e5) with evaluation, for StartupLens AI"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["model: needs the Hugging Face models downloaded (skipped in CI)"]
+
+[tool.ruff.lint.per-file-ignores]
+# The gold set is a data table; long question strings read better unwrapped.
+"scripts/build_gold_set.py" = ["E501"]
