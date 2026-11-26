@@ -1,0 +1,20 @@
+
+'query: Chi phí thu hút khách hàng là gì?'
+  14 tokens: ['<s>', '▁que', 'ry', ':', '▁Chi', '▁phí', '▁thu', '▁hút', '▁khách', '▁hàng', '▁là', '▁gì', '?', '</s>']
+  ids: [0, 41, 1294, 12, 5585, 12495, 4911, 47766, 5578, 2508, 580, 4062, 32, 2]
+
+'query: chi phi thu hut khach hang la gi?'
+  16 tokens: ['<s>', '▁que', 'ry', ':', '▁chi', '▁phi', '▁thu', '▁', 'hut', '▁kha', 'ch', '▁hang', '▁la', '▁gi', '?', '</s>']
+  ids: [0, 41, 1294, 12, 1658, 44171, 4911, 6, 24278, 19631, 206, 10756, 21, 3016, 32, 2]
+
+'query: What is customer acquisition cost?'
+  12 tokens: ['<s>', '▁que', 'ry', ':', '▁What', '▁is', '▁customer', '▁', 'acquisition', '▁cost', '?', '</s>']
+  ids: [0, 41, 1294, 12, 4865, 83, 43373, 6, 172482, 11034, 32, 2]
+
+vector shape per text: 384, L2 norm: 1.000
+cosine(vi, vi-no-accents) = 0.807
+cosine(vi, en)            = 0.828
+
+[fixed] tokens per chunk: mean=253 max=349; chunks over 512 (truncated): 0/329; tokens/word vi=1.19 en=1.43
+
+[section] tokens per chunk: mean=170 max=309; chunks over 512 (truncated): 0/418; tokens/word vi=1.33 en=1.51

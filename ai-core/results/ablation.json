@@ -38,20 +38,20 @@
     "loo_accuracy": 0.7872340425531915
    },
    "latency_ms": {
-    "total": 0.5794917866451408,
-    "bm25": 0.5691511068242959
+    "total": 2.787180212877463,
+    "bm25": 2.7443854464279944
    },
    "per_question": [
     {
      "id": "q01",
      "type": "vi",
      "question": "Thuật ngữ 'kỳ lân' cho công ty khởi nghiệp do ai đặt ra?",
-     "top1_score": 29.49686762114169,
+     "top1_score": 29.496867621141693,
      "top1": "Kỳ lân (tài chính) / ",
      "first_relevant_rank": 1,
      "flags": [
       true,
-      false,
+      true,
       false,
       false,
       false,
@@ -72,7 +72,7 @@
      "flags": [
       false,
       true,
-      false,
+      true,
       false,
       false,
       false,
@@ -106,7 +106,7 @@
      "id": "q04",
      "type": "vi",
      "question": "Năm 1960 Ngân hàng Quốc gia Việt Nam được đổi tên thành gì?",
-     "top1_score": 32.78261167768799,
+     "top1_score": 32.782611677687996,
      "top1": "Ngân hàng Nhà nước Việt Nam / ",
      "first_relevant_rank": 1,
      "flags": [
@@ -226,7 +226,7 @@
      "id": "q10",
      "type": "vi",
      "question": "Năm 2015 thế giới huy động được bao nhiêu tiền bằng gọi vốn cộng đồng?",
-     "top1_score": 27.64333401925899,
+     "top1_score": 27.643334019258987,
      "top1": "Gọi vốn cộng đồng / ",
      "first_relevant_rank": 1,
      "flags": [
@@ -246,7 +246,7 @@
      "id": "q11",
      "type": "vi",
      "question": "Theo Gartner, doanh số SaaS năm 2018 dự kiến đạt bao nhiêu?",
-     "top1_score": 23.487727244328948,
+     "top1_score": 23.48772724432895,
      "top1": "Phần mềm dạng dịch vụ / ",
      "first_relevant_rank": 1,
      "flags": [
@@ -266,7 +266,7 @@
      "id": "q12",
      "type": "vi",
      "question": "Theo ông Trương Gia Bình, bán cà phê, bán phở có phải là khởi nghiệp không?",
-     "top1_score": 38.245914186515016,
+     "top1_score": 38.24591418651502,
      "top1": "Khởi nghiệp / ",
      "first_relevant_rank": 1,
      "flags": [
@@ -286,7 +286,7 @@
      "id": "q13",
      "type": "vi",
      "question": "Ngân hàng Trung ương châu Âu mô tả tiền điện tử như thế nào?",
-     "top1_score": 30.13925194541601,
+     "top1_score": 30.139251945416014,
      "top1": "Tiền kỹ thuật số / ",
      "first_relevant_rank": 1,
      "flags": [
@@ -306,7 +306,7 @@
      "id": "q14",
      "type": "no_diacritics",
      "question": "ngan hang nha nuoc viet nam dai dien tai nhung to chuc quoc te nao",
-     "top1_score": 41.11300262377279,
+     "top1_score": 41.113002623772786,
      "top1": "Ngân hàng Nhà nước Việt Nam / ",
      "first_relevant_rank": 1,
      "flags": [
@@ -346,7 +346,7 @@
      "id": "q16",
      "type": "en",
      "question": "How is customer acquisition cost calculated with the simple method?",
-     "top1_score": 36.20220930509193,
+     "top1_score": 36.202209305091934,
      "top1": "Customer acquisition cost / ",
      "first_relevant_rank": 1,
      "flags": [
@@ -406,7 +406,7 @@
      "id": "q19",
      "type": "en",
      "question": "What average customer lifetime does a 25 percent annual churn rate imply?",
-     "top1_score": 49.83117492681972,
+     "top1_score": 49.83117492681973,
      "top1": "Churn rate / ",
      "first_relevant_rank": 2,
      "flags": [
@@ -446,7 +446,7 @@
      "id": "q21",
      "type": "en",
      "question": "What is the 40% rule for product-market fit?",
-     "top1_score": 28.42844197724029,
+     "top1_score": 28.428441977240293,
      "top1": "Product–market fit / ",
      "first_relevant_rank": 3,
      "flags": [
@@ -526,7 +526,7 @@
      "id": "q25",
      "type": "en",
      "question": "What are the three main categories of switching barriers?",
-     "top1_score": 32.70773367980227,
+     "top1_score": 32.707733679802274,
      "top1": "Switching barriers / ",
      "first_relevant_rank": 1,
      "flags": [
@@ -606,7 +606,7 @@
      "id": "q29",
      "type": "en",
      "question": "What revenue models are common for SaaS products?",
-     "top1_score": 21.75497985521606,
+     "top1_score": 21.754979855216064,
      "top1": "Software as a service / ",
      "first_relevant_rank": 2,
      "flags": [
@@ -666,7 +666,7 @@
      "id": "q32",
      "type": "cross_lingual",
      "question": "Phương pháp phức tạp tính chi phí thu hút khách hàng (CAC) gồm những khoản nào?",
-     "top1_score": 22.91811257962076,
+     "top1_score": 22.918112579620765,
      "top1": "Khởi nghiệp / ",
      "first_relevant_rank": null,
      "flags": [
@@ -706,7 +706,7 @@
      "id": "q34",
      "type": "cross_lingual",
      "question": "Nhà đầu tư vòng Series A thường mua bao nhiêu phần trăm công ty?",
-     "top1_score": 24.15530688536347,
+     "top1_score": 24.155306885363473,
      "top1": "Khởi nghiệp / ",
      "first_relevant_rank": null,
      "flags": [
@@ -786,7 +786,7 @@
      "id": "q38",
      "type": "cross_lingual",
      "question": "Who is the governor of the State Bank of Vietnam?",
-     "top1_score": 11.033562055150634,
+     "top1_score": 11.033562055150636,
      "top1": "Ngân hàng Nhà nước Việt Nam / ",
      "first_relevant_rank": null,
      "flags": [
@@ -826,7 +826,7 @@
      "id": "q40",
      "type": "no_answer",
      "question": "MoMo có bao nhiêu người dùng tại Việt Nam?",
-     "top1_score": 14.593800483124898,
+     "top1_score": 14.593800483124895,
      "top1": "Tiền kỹ thuật số / ",
      "first_relevant_rank": null,
      "flags": [
@@ -866,7 +866,7 @@
      "id": "q42",
      "type": "no_answer",
      "question": "Việt Nam quy định cơ chế sandbox cho fintech như thế nào?",
-     "top1_score": 16.876084965671883,
+     "top1_score": 16.876084965671886,
      "top1": "Khởi nghiệp / ",
      "first_relevant_rank": null,
      "flags": [
@@ -906,7 +906,7 @@
      "id": "q44",
      "type": "no_answer",
      "question": "What was Stripe's valuation in its latest funding round?",
-     "top1_score": 14.323417291124114,
+     "top1_score": 14.323417291124116,
      "top1": "Venture capital / ",
      "first_relevant_rank": null,
      "flags": [
@@ -926,7 +926,7 @@
      "id": "q45",
      "type": "no_answer",
      "question": "What is the average CAC of Vietnamese e-wallets?",
-     "top1_score": 11.422604528057482,
+     "top1_score": 11.42260452805748,
      "top1": "Product–market fit / ",
      "first_relevant_rank": null,
      "flags": [
@@ -966,7 +966,7 @@
      "id": "q47",
      "type": "no_answer",
      "question": "What is the typical Series B round size in Southeast Asia?",
-     "top1_score": 19.20594758181406,
+     "top1_score": 19.205947581814055,
      "top1": "Series A round / ",
      "first_relevant_rank": null,
      "flags": [
@@ -987,10 +987,10 @@
   "fixed/dense": {
    "summary": {
     "recall@1": 0.5897435897435898,
-    "recall@3": 0.7435897435897436,
-    "recall@5": 0.8717948717948718,
-    "recall@10": 0.8717948717948718,
-    "mrr@10": 0.6863247863247863
+    "recall@3": 0.7692307692307693,
+    "recall@5": 0.8974358974358975,
+    "recall@10": 0.8974358974358975,
+    "mrr@10": 0.6991452991452991
    },
    "by_type": {
     "cross_lingual": {
@@ -1010,8 +1010,8 @@
     },
     "vi": {
      "n": 13,
-     "recall@5": 0.9230769230769231,
-     "mrr@10": 0.7948717948717949
+     "recall@5": 1.0,
+     "mrr@10": 0.8333333333333334
     }
    },
    "abstain": {
@@ -1020,8 +1020,8 @@
     "loo_accuracy": 0.8297872340425532
    },
    "latency_ms": {
-    "total": 16.05697051018843,
-    "dense": 16.03485955321106
+    "total": 869.2750259997024,
+    "dense": 869.2171426172284
    },
    "per_question": [
     {
@@ -1034,7 +1034,7 @@
      "flags": [
       true,
       false,
-      false,
+      true,
       false,
       false,
       false,
@@ -1050,10 +1050,10 @@
      "question": "Công ty khởi nghiệp trị giá trên 10 tỉ USD được gọi là gì?",
      "top1_score": 0.8859301805496216,
      "top1": "Khởi nghiệp / ",
-     "first_relevant_rank": null,
+     "first_relevant_rank": 2,
      "flags": [
       false,
-      false,
+      true,
       false,
       false,
       false,
@@ -1968,11 +1968,11 @@
   },
   "fixed/hybrid": {
    "summary": {
-    "recall@1": 0.6923076923076923,
-    "recall@3": 0.7692307692307693,
-    "recall@5": 0.7948717948717948,
+    "recall@1": 0.717948717948718,
+    "recall@3": 0.7948717948717948,
+    "recall@5": 0.8205128205128205,
     "recall@10": 0.8717948717948718,
-    "mrr@10": 0.7391636141636142
+    "mrr@10": 0.7611416361416362
    },
    "by_type": {
     "cross_lingual": {
@@ -1992,8 +1992,8 @@
     },
     "vi": {
      "n": 13,
-     "recall@5": 0.9230769230769231,
-     "mrr@10": 0.9340659340659341
+     "recall@5": 1.0,
+     "mrr@10": 1.0
     }
    },
    "abstain": {
@@ -2002,10 +2002,10 @@
     "loo_accuracy": 0.8723404255319149
    },
    "latency_ms": {
-    "total": 17.219490063112932,
-    "bm25": 1.0241179361981538,
-    "dense": 16.133024829112866,
-    "fuse": 0.02952234044254936
+    "total": 115.6608166805954,
+    "bm25": 2.0025661914916513,
+    "dense": 113.47186272270963,
+    "fuse": 0.06696204140911156
    },
    "per_question": [
     {
@@ -2017,7 +2017,7 @@
      "first_relevant_rank": 1,
      "flags": [
       true,
-      false,
+      true,
       false,
       false,
       false,
@@ -2034,9 +2034,9 @@
      "question": "Công ty khởi nghiệp trị giá trên 10 tỉ USD được gọi là gì?",
      "top1_score": 0.03200204813108039,
      "top1": "Khởi nghiệp / ",
-     "first_relevant_rank": 7,
+     "first_relevant_rank": 1,
      "flags": [
-      false,
+      true,
       false,
       false,
       false,
@@ -2952,11 +2952,11 @@
   },
   "fixed/hybrid_rerank": {
    "summary": {
-    "recall@1": 0.7948717948717948,
+    "recall@1": 0.8205128205128205,
     "recall@3": 0.8974358974358975,
     "recall@5": 0.9487179487179487,
     "recall@10": 0.9487179487179487,
-    "mrr@10": 0.8589743589743589
+    "mrr@10": 0.8717948717948718
    },
    "by_type": {
     "cross_lingual": {
@@ -2977,7 +2977,7 @@
     "vi": {
      "n": 13,
      "recall@5": 1.0,
-     "mrr@10": 0.9230769230769231
+     "mrr@10": 0.9615384615384616
     }
    },
    "abstain": {
@@ -2986,11 +2986,11 @@
     "loo_accuracy": 0.851063829787234
    },
    "latency_ms": {
-    "total": 2812.8950024253386,
-    "bm25": 1.701545829611008,
-    "dense": 52.0974947021967,
-    "fuse": 0.06344370241153073,
-    "rerank": 2758.896737830234
+    "total": 5391.5713880852945,
+    "bm25": 2.9594167014905945,
+    "dense": 129.6996576172805,
+    "fuse": 0.056294745244234404,
+    "rerank": 5257.980184915024
    },
    "per_question": [
     {
@@ -3002,7 +3002,7 @@
      "first_relevant_rank": 1,
      "flags": [
       true,
-      false,
+      true,
       false,
       false,
       false,
@@ -3019,9 +3019,9 @@
      "question": "Công ty khởi nghiệp trị giá trên 10 tỉ USD được gọi là gì?",
      "top1_score": 5.558520793914795,
      "top1": "Khởi nghiệp / ",
-     "first_relevant_rank": 2,
+     "first_relevant_rank": 1,
      "flags": [
-      false,
+      true,
       true,
       false,
       false,
@@ -3967,12 +3967,12 @@
    },
    "abstain": {
     "mean_top1_answerable": 26.610467445421836,
-    "mean_top1_no_answer": 18.65627182425914,
+    "mean_top1_no_answer": 18.656271824259143,
     "loo_accuracy": 0.8297872340425532
    },
    "latency_ms": {
-    "total": 0.6860192553041146,
-    "bm25": 0.6764732979911756
+    "total": 2.2521652561486105,
+    "bm25": 2.204204638435337
    },
    "per_question": [
     {
@@ -3984,7 +3984,7 @@
      "first_relevant_rank": 1,
      "flags": [
       true,
-      false,
+      true,
       false,
       false,
       false,
@@ -3999,13 +3999,13 @@
      "id": "q02",
      "type": "vi",
      "question": "Công ty khởi nghiệp trị giá trên 10 tỉ USD được gọi là gì?",
-     "top1_score": 35.76060952544919,
+     "top1_score": 35.76060952544918,
      "top1": "Kỳ lân (tài chính) / ",
      "first_relevant_rank": 2,
      "flags": [
       false,
       true,
-      false,
+      true,
       false,
       false,
       false,
@@ -4019,7 +4019,7 @@
      "id": "q03",
      "type": "vi",
      "question": "Ngân hàng Quốc gia Việt Nam được thành lập theo sắc lệnh nào?",
-     "top1_score": 41.549542222749885,
+     "top1_score": 41.54954222274988,
      "top1": "Ngân hàng Nhà nước Việt Nam / ",
      "first_relevant_rank": 1,
      "flags": [
@@ -4039,7 +4039,7 @@
      "id": "q04",
      "type": "vi",
      "question": "Năm 1960 Ngân hàng Quốc gia Việt Nam được đổi tên thành gì?",
-     "top1_score": 42.90595808035353,
+     "top1_score": 42.905958080353535,
      "top1": "Ngân hàng Nhà nước Việt Nam / ",
      "first_relevant_rank": 1,
      "flags": [
@@ -4079,7 +4079,7 @@
      "id": "q06",
      "type": "vi",
      "question": "Ở Nhật Bản ví điện tử trên điện thoại được gọi là gì?",
-     "top1_score": 29.466050559589082,
+     "top1_score": 29.466050559589085,
      "top1": "Ví điện tử / ",
      "first_relevant_rank": 1,
      "flags": [
@@ -4159,7 +4159,7 @@
      "id": "q10",
      "type": "vi",
      "question": "Năm 2015 thế giới huy động được bao nhiêu tiền bằng gọi vốn cộng đồng?",
-     "top1_score": 36.29397493367719,
+     "top1_score": 36.293974933677184,
      "top1": "Gọi vốn cộng đồng / ",
      "first_relevant_rank": 1,
      "flags": [
@@ -4179,7 +4179,7 @@
      "id": "q11",
      "type": "vi",
      "question": "Theo Gartner, doanh số SaaS năm 2018 dự kiến đạt bao nhiêu?",
-     "top1_score": 25.419897471440954,
+     "top1_score": 25.41989747144095,
      "top1": "Phần mềm dạng dịch vụ / ",
      "first_relevant_rank": 1,
      "flags": [
@@ -4199,7 +4199,7 @@
      "id": "q12",
      "type": "vi",
      "question": "Theo ông Trương Gia Bình, bán cà phê, bán phở có phải là khởi nghiệp không?",
-     "top1_score": 50.18163087538691,
+     "top1_score": 50.1816308753869,
      "top1": "Khởi nghiệp / ",
      "first_relevant_rank": 1,
      "flags": [
@@ -4299,7 +4299,7 @@
      "id": "q17",
      "type": "en",
      "question": "What LTV to CAC ratio is considered a very good level?",
-     "top1_score": 32.34671973633459,
+     "top1_score": 32.346719736334585,
      "top1": "Customer acquisition cost / ",
      "first_relevant_rank": 1,
      "flags": [
@@ -4339,7 +4339,7 @@
      "id": "q19",
      "type": "en",
      "question": "What average customer lifetime does a 25 percent annual churn rate imply?",
-     "top1_score": 49.936647485127196,
+     "top1_score": 49.9366474851272,
      "top1": "Churn rate / ",
      "first_relevant_rank": 2,
      "flags": [
@@ -4379,7 +4379,7 @@
      "id": "q21",
      "type": "en",
      "question": "What is the 40% rule for product-market fit?",
-     "top1_score": 29.812239506781992,
+     "top1_score": 29.812239506781996,
      "top1": "Product–market fit / ",
      "first_relevant_rank": 3,
      "flags": [
@@ -4499,7 +4499,7 @@
      "id": "q27",
      "type": "en",
      "question": "What is a direct network effect?",
-     "top1_score": 18.303594057176383,
+     "top1_score": 18.30359405717638,
      "top1": "Network effect / ",
      "first_relevant_rank": 1,
      "flags": [
@@ -4539,7 +4539,7 @@
      "id": "q29",
      "type": "en",
      "question": "What revenue models are common for SaaS products?",
-     "top1_score": 21.75497985521606,
+     "top1_score": 21.754979855216064,
      "top1": "Software as a service / ",
      "first_relevant_rank": 2,
      "flags": [
@@ -4659,7 +4659,7 @@
      "id": "q35",
      "type": "cross_lingual",
      "question": "Hiệu ứng mạng lưới là gì?",
-     "top1_score": 12.534113410449118,
+     "top1_score": 12.534113410449116,
      "top1": "Phần mềm dạng dịch vụ / ",
      "first_relevant_rank": null,
      "flags": [
@@ -4719,7 +4719,7 @@
      "id": "q38",
      "type": "cross_lingual",
      "question": "Who is the governor of the State Bank of Vietnam?",
-     "top1_score": 11.112861279975938,
+     "top1_score": 11.112861279975936,
      "top1": "Venture capital / ",
      "first_relevant_rank": null,
      "flags": [
@@ -4779,7 +4779,7 @@
      "id": "q41",
      "type": "no_answer",
      "question": "Lãi suất tái cấp vốn hiện nay của Ngân hàng Nhà nước là bao nhiêu?",
-     "top1_score": 23.686713581826364,
+     "top1_score": 23.686713581826368,
      "top1": "Ngân hàng Nhà nước Việt Nam / ",
      "first_relevant_rank": null,
      "flags": [
@@ -4839,7 +4839,7 @@
      "id": "q44",
      "type": "no_answer",
      "question": "What was Stripe's valuation in its latest funding round?",
-     "top1_score": 14.323417291124114,
+     "top1_score": 14.323417291124116,
      "top1": "Venture capital / ",
      "first_relevant_rank": null,
      "flags": [
@@ -4919,11 +4919,11 @@
   },
   "section/bm25": {
    "summary": {
-    "recall@1": 0.6666666666666666,
+    "recall@1": 0.717948717948718,
     "recall@3": 0.8461538461538461,
     "recall@5": 0.8717948717948718,
     "recall@10": 0.8717948717948718,
-    "mrr@10": 0.7585470085470085
+    "mrr@10": 0.7841880341880342
    },
    "by_type": {
     "cross_lingual": {
@@ -4944,7 +4944,7 @@
     "vi": {
      "n": 13,
      "recall@5": 1.0,
-     "mrr@10": 0.9230769230769231
+     "mrr@10": 1.0
     }
    },
    "abstain": {
@@ -4953,19 +4953,19 @@
     "loo_accuracy": 0.7446808510638298
    },
    "latency_ms": {
-    "total": 4.133965702420299,
-    "bm25": 4.0886469781052
+    "total": 2.9353584044308283,
+    "bm25": 2.8875257655485296
    },
    "per_question": [
     {
      "id": "q01",
      "type": "vi",
      "question": "Thuật ngữ 'kỳ lân' cho công ty khởi nghiệp do ai đặt ra?",
-     "top1_score": 27.013789978374547,
+     "top1_score": 27.01378997837455,
      "top1": "Khởi nghiệp / Kỳ lân",
-     "first_relevant_rank": 2,
+     "first_relevant_rank": 1,
      "flags": [
-      false,
+      true,
       true,
       false,
       false,
@@ -4983,11 +4983,11 @@
      "question": "Công ty khởi nghiệp trị giá trên 10 tỉ USD được gọi là gì?",
      "top1_score": 33.50167093837812,
      "top1": "Khởi nghiệp / Kỳ lân",
-     "first_relevant_rank": 2,
+     "first_relevant_rank": 1,
      "flags": [
-      false,
       true,
-      false,
+      true,
+      true,
       false,
       false,
       false,
@@ -5041,7 +5041,7 @@
      "id": "q05",
      "type": "vi",
      "question": "Đầu tư toàn cầu vào công nghệ tài chính tăng bao nhiêu từ 2008 đến 2015?",
-     "top1_score": 34.66822492124908,
+     "top1_score": 34.668224921249085,
      "top1": "Công nghệ tài chính / Các khu vực chính",
      "first_relevant_rank": 1,
      "flags": [
@@ -5121,7 +5121,7 @@
      "id": "q09",
      "type": "vi",
      "question": "Hai loại gọi vốn cộng đồng chính là gì?",
-     "top1_score": 20.331013795965113,
+     "top1_score": 20.33101379596511,
      "top1": "Gọi vốn cộng đồng / Hình thức",
      "first_relevant_rank": 1,
      "flags": [
@@ -5141,7 +5141,7 @@
      "id": "q10",
      "type": "vi",
      "question": "Năm 2015 thế giới huy động được bao nhiêu tiền bằng gọi vốn cộng đồng?",
-     "top1_score": 28.109548290592134,
+     "top1_score": 28.10954829059213,
      "top1": "Gọi vốn cộng đồng / ",
      "first_relevant_rank": 1,
      "flags": [
@@ -5181,7 +5181,7 @@
      "id": "q12",
      "type": "vi",
      "question": "Theo ông Trương Gia Bình, bán cà phê, bán phở có phải là khởi nghiệp không?",
-     "top1_score": 37.7592528215654,
+     "top1_score": 37.759252821565404,
      "top1": "Khởi nghiệp / ",
      "first_relevant_rank": 1,
      "flags": [
@@ -5221,7 +5221,7 @@
      "id": "q14",
      "type": "no_diacritics",
      "question": "ngan hang nha nuoc viet nam dai dien tai nhung to chuc quoc te nao",
-     "top1_score": 45.75855978458032,
+     "top1_score": 45.75855978458033,
      "top1": "Ngân hàng Nhà nước Việt Nam / Đại diện tại các tổ chức quốc tế",
      "first_relevant_rank": 1,
      "flags": [
@@ -5241,7 +5241,7 @@
      "id": "q15",
      "type": "no_diacritics",
      "question": "bao nhieu phan tram nguoi truong thanh tren the gioi khong co tai khoan ngan hang",
-     "top1_score": 24.8752369918853,
+     "top1_score": 24.875236991885302,
      "top1": "Khởi nghiệp / Đầu tư",
      "first_relevant_rank": 2,
      "flags": [
@@ -5301,7 +5301,7 @@
      "id": "q18",
      "type": "en",
      "question": "A company lost 50 of its 500 customers in a month. What is the churn rate?",
-     "top1_score": 56.471810015069146,
+     "top1_score": 56.47181001506916,
      "top1": "Churn rate / Calculation",
      "first_relevant_rank": 1,
      "flags": [
@@ -5321,7 +5321,7 @@
      "id": "q19",
      "type": "en",
      "question": "What average customer lifetime does a 25 percent annual churn rate imply?",
-     "top1_score": 49.557318573697636,
+     "top1_score": 49.55731857369764,
      "top1": "Churn rate / Customer base churn",
      "first_relevant_rank": 2,
      "flags": [
@@ -5341,7 +5341,7 @@
      "id": "q20",
      "type": "en",
      "question": "What is rotational churn?",
-     "top1_score": 15.047894688783803,
+     "top1_score": 15.047894688783801,
      "top1": "Churn rate / Customer base churn",
      "first_relevant_rank": 1,
      "flags": [
@@ -5361,7 +5361,7 @@
      "id": "q21",
      "type": "en",
      "question": "What is the 40% rule for product-market fit?",
-     "top1_score": 30.543048543055395,
+     "top1_score": 30.54304854305539,
      "top1": "Product–market fit / The 40% rule",
      "first_relevant_rank": 1,
      "flags": [
@@ -5441,7 +5441,7 @@
      "id": "q25",
      "type": "en",
      "question": "What are the three main categories of switching barriers?",
-     "top1_score": 31.923152057640788,
+     "top1_score": 31.923152057640785,
      "top1": "Switching barriers / ",
      "first_relevant_rank": 1,
      "flags": [
@@ -5561,7 +5561,7 @@
      "id": "q31",
      "type": "en",
      "question": "What exit events do venture capitalists hope for?",
-     "top1_score": 16.81977968677592,
+     "top1_score": 16.819779686775924,
      "top1": "Venture capital / Financing",
      "first_relevant_rank": 4,
      "flags": [
@@ -5601,7 +5601,7 @@
      "id": "q33",
      "type": "cross_lingual",
      "question": "Gross churn và net churn khác nhau ở điểm nào?",
-     "top1_score": 16.719140869836576,
+     "top1_score": 16.719140869836572,
      "top1": "Churn rate / Customer base churn",
      "first_relevant_rank": 1,
      "flags": [
@@ -5661,7 +5661,7 @@
      "id": "q36",
      "type": "cross_lingual",
      "question": "Andy Rachleff nêu những sai lầm phổ biến nào khi tìm product-market fit?",
-     "top1_score": 31.27048967453417,
+     "top1_score": 31.270489674534172,
      "top1": "Product–market fit / History",
      "first_relevant_rank": 2,
      "flags": [
@@ -5701,7 +5701,7 @@
      "id": "q38",
      "type": "cross_lingual",
      "question": "Who is the governor of the State Bank of Vietnam?",
-     "top1_score": 12.889072047186366,
+     "top1_score": 12.889072047186367,
      "top1": "Ngân hàng Nhà nước Việt Nam / ",
      "first_relevant_rank": null,
      "flags": [
@@ -5781,7 +5781,7 @@
      "id": "q42",
      "type": "no_answer",
      "question": "Việt Nam quy định cơ chế sandbox cho fintech như thế nào?",
-     "top1_score": 18.261598809697812,
+     "top1_score": 18.26159880969781,
      "top1": "Thương mại điện tử / Quy định của Việt Nam",
      "first_relevant_rank": null,
      "flags": [
@@ -5801,7 +5801,7 @@
      "id": "q43",
      "type": "no_answer",
      "question": "Hạn mức giao dịch ví điện tử mỗi tháng theo quy định là bao nhiêu?",
-     "top1_score": 23.991499148688717,
+     "top1_score": 23.991499148688725,
      "top1": "Thương mại điện tử / Quy định của Việt Nam",
      "first_relevant_rank": null,
      "flags": [
@@ -5841,7 +5841,7 @@
      "id": "q45",
      "type": "no_answer",
      "question": "What is the average CAC of Vietnamese e-wallets?",
-     "top1_score": 10.804192335683977,
+     "top1_score": 10.804192335683975,
      "top1": "Churn rate / Customer base churn",
      "first_relevant_rank": null,
      "flags": [
@@ -5902,10 +5902,10 @@
   "section/dense": {
    "summary": {
     "recall@1": 0.6153846153846154,
-    "recall@3": 0.7692307692307693,
-    "recall@5": 0.8717948717948718,
-    "recall@10": 0.8974358974358975,
-    "mrr@10": 0.7100427350427351
+    "recall@3": 0.7948717948717948,
+    "recall@5": 0.8974358974358975,
+    "recall@10": 0.9230769230769231,
+    "mrr@10": 0.7228632478632478
    },
    "by_type": {
     "cross_lingual": {
@@ -5925,8 +5925,8 @@
     },
     "vi": {
      "n": 13,
-     "recall@5": 0.9230769230769231,
-     "mrr@10": 0.8846153846153846
+     "recall@5": 1.0,
+     "mrr@10": 0.9230769230769231
     }
    },
    "abstain": {
@@ -5935,8 +5935,8 @@
     "loo_accuracy": 0.8297872340425532
    },
    "latency_ms": {
-    "total": 57.443110786868814,
-    "dense": 57.4126407444326
+    "total": 110.07013459574738,
+    "dense": 110.03537874444675
    },
    "per_question": [
     {
@@ -5949,7 +5949,7 @@
      "flags": [
       false,
       true,
-      false,
+      true,
       false,
       false,
       false,
@@ -5965,15 +5965,15 @@
      "question": "Công ty khởi nghiệp trị giá trên 10 tỉ USD được gọi là gì?",
      "top1_score": 0.8881097435951233,
      "top1": "Khởi nghiệp / Đặc điểm",
-     "first_relevant_rank": null,
+     "first_relevant_rank": 2,
      "flags": [
       false,
+      true,
       false,
       false,
       false,
       false,
-      false,
-      false,
+      true,
       false,
       false,
       false
@@ -6883,11 +6883,11 @@
   },
   "section/hybrid": {
    "summary": {
-    "recall@1": 0.6923076923076923,
-    "recall@3": 0.7692307692307693,
+    "recall@1": 0.7435897435897436,
+    "recall@3": 0.7948717948717948,
     "recall@5": 0.8974358974358975,
     "recall@10": 0.9230769230769231,
-    "mrr@10": 0.7542735042735043
+    "mrr@10": 0.7918803418803418
    },
    "by_type": {
     "cross_lingual": {
@@ -6908,7 +6908,7 @@
     "vi": {
      "n": 13,
      "recall@5": 1.0,
-     "mrr@10": 0.8871794871794871
+     "mrr@10": 1.0
     }
    },
    "abstain": {
@@ -6917,10 +6917,10 @@
     "loo_accuracy": 0.8936170212765957
    },
    "latency_ms": {
-    "total": 71.282324595736,
-    "bm25": 2.924717850661143,
-    "dense": 68.2148738933586,
-    "fuse": 0.06392744615639342
+    "total": 76.74843897938386,
+    "bm25": 2.631920638761701,
+    "dense": 73.98176031943257,
+    "fuse": 0.05255659569693888
    },
    "per_question": [
     {
@@ -6929,9 +6929,9 @@
      "question": "Thuật ngữ 'kỳ lân' cho công ty khởi nghiệp do ai đặt ra?",
      "top1_score": 0.032266458495966696,
      "top1": "Khởi nghiệp / Kỳ lân",
-     "first_relevant_rank": 3,
+     "first_relevant_rank": 1,
      "flags": [
-      false,
+      true,
       false,
       true,
       false,
@@ -6949,10 +6949,10 @@
      "question": "Công ty khởi nghiệp trị giá trên 10 tỉ USD được gọi là gì?",
      "top1_score": 0.03200204813108039,
      "top1": "Khởi nghiệp / Kỳ lân",
-     "first_relevant_rank": 5,
+     "first_relevant_rank": 1,
      "flags": [
-      false,
-      false,
+      true,
+      true,
       false,
       false,
       true,
@@ -7867,11 +7867,11 @@
   },
   "section/hybrid_rerank": {
    "summary": {
-    "recall@1": 0.8717948717948718,
+    "recall@1": 0.8974358974358975,
     "recall@3": 0.9230769230769231,
     "recall@5": 0.9487179487179487,
     "recall@10": 0.9743589743589743,
-    "mrr@10": 0.8981481481481481
+    "mrr@10": 0.9152421652421652
    },
    "by_type": {
     "cross_lingual": {
@@ -7892,7 +7892,7 @@
     "vi": {
      "n": 13,
      "recall@5": 1.0,
-     "mrr@10": 0.9487179487179488
+     "mrr@10": 1.0
     }
    },
    "abstain": {
@@ -7901,11 +7901,11 @@
     "loo_accuracy": 0.9148936170212766
    },
    "latency_ms": {
-    "total": 10597.367123510729,
-    "bm25": 12.391842404000233,
-    "dense": 568.1112868297397,
-    "fuse": 0.07531285054357524,
-    "rerank": 10012.896619532028
+    "total": 5160.388281170565,
+    "bm25": 4.767266574608003,
+    "dense": 190.96422283009235,
+    "fuse": 0.060815213184972156,
+    "rerank": 4964.248252724498
    },
    "per_question": [
     {
@@ -7917,7 +7917,7 @@
      "first_relevant_rank": 1,
      "flags": [
       true,
-      false,
+      true,
       false,
       false,
       false,
@@ -7934,10 +7934,10 @@
      "question": "Công ty khởi nghiệp trị giá trên 10 tỉ USD được gọi là gì?",
      "top1_score": 8.141531944274902,
      "top1": "Khởi nghiệp / Kỳ lân",
-     "first_relevant_rank": 3,
+     "first_relevant_rank": 1,
      "flags": [
-      false,
-      false,
+      true,
+      true,
       true,
       false,
       false,
@@ -8852,11 +8852,11 @@
   },
   "section/bm25_no_fold": {
    "summary": {
-    "recall@1": 0.6923076923076923,
+    "recall@1": 0.717948717948718,
     "recall@3": 0.8205128205128205,
     "recall@5": 0.8461538461538461,
     "recall@10": 0.8717948717948718,
-    "mrr@10": 0.7574786324786326
+    "mrr@10": 0.7702991452991453
    },
    "by_type": {
     "cross_lingual": {
@@ -8877,7 +8877,7 @@
     "vi": {
      "n": 13,
      "recall@5": 1.0,
-     "mrr@10": 0.9615384615384616
+     "mrr@10": 1.0
     }
    },
    "abstain": {
@@ -8886,21 +8886,21 @@
     "loo_accuracy": 0.8085106382978723
    },
    "latency_ms": {
-    "total": 13.488467935995358,
-    "bm25": 13.29146921225982
+    "total": 3.437125595426435,
+    "bm25": 3.393130723239626
    },
    "per_question": [
     {
      "id": "q01",
      "type": "vi",
      "question": "Thuật ngữ 'kỳ lân' cho công ty khởi nghiệp do ai đặt ra?",
-     "top1_score": 31.67600679062851,
+     "top1_score": 31.676006790628513,
      "top1": "Kỳ lân (tài chính) / ",
      "first_relevant_rank": 1,
      "flags": [
       true,
       false,
-      false,
+      true,
       false,
       false,
       false,
@@ -8914,13 +8914,13 @@
      "id": "q02",
      "type": "vi",
      "question": "Công ty khởi nghiệp trị giá trên 10 tỉ USD được gọi là gì?",
-     "top1_score": 35.407109761302365,
+     "top1_score": 35.40710976130236,
      "top1": "Khởi nghiệp / Kỳ lân",
-     "first_relevant_rank": 2,
+     "first_relevant_rank": 1,
      "flags": [
-      false,
       true,
-      false,
+      true,
+      true,
       false,
       false,
       false,
@@ -8994,7 +8994,7 @@
      "id": "q06",
      "type": "vi",
      "question": "Ở Nhật Bản ví điện tử trên điện thoại được gọi là gì?",
-     "top1_score": 30.47890357921927,
+     "top1_score": 30.478903579219267,
      "top1": "Ví điện tử / ",
      "first_relevant_rank": 1,
      "flags": [
@@ -9034,7 +9034,7 @@
      "id": "q08",
      "type": "vi",
      "question": "Bao nhiêu phần trăm người mua hàng online hủy đơn vì phải điền hóa đơn thanh toán?",
-     "top1_score": 39.3903939610602,
+     "top1_score": 39.390393961060205,
      "top1": "Ví điện tử / Lợi ích cho các trang thương mại điện tử",
      "first_relevant_rank": 1,
      "flags": [
@@ -9054,7 +9054,7 @@
      "id": "q09",
      "type": "vi",
      "question": "Hai loại gọi vốn cộng đồng chính là gì?",
-     "top1_score": 24.062188949423984,
+     "top1_score": 24.06218894942398,
      "top1": "Gọi vốn cộng đồng / Hình thức",
      "first_relevant_rank": 1,
      "flags": [
@@ -9094,7 +9094,7 @@
      "id": "q11",
      "type": "vi",
      "question": "Theo Gartner, doanh số SaaS năm 2018 dự kiến đạt bao nhiêu?",
-     "top1_score": 27.414940815962677,
+     "top1_score": 27.41494081596268,
      "top1": "Phần mềm dạng dịch vụ / ",
      "first_relevant_rank": 1,
      "flags": [
@@ -9234,7 +9234,7 @@
      "id": "q18",
      "type": "en",
      "question": "A company lost 50 of its 500 customers in a month. What is the churn rate?",
-     "top1_score": 57.5858020051277,
+     "top1_score": 57.585802005127704,
      "top1": "Churn rate / Calculation",
      "first_relevant_rank": 1,
      "flags": [
@@ -9254,7 +9254,7 @@
      "id": "q19",
      "type": "en",
      "question": "What average customer lifetime does a 25 percent annual churn rate imply?",
-     "top1_score": 49.6111793048906,
+     "top1_score": 49.611179304890605,
      "top1": "Churn rate / Customer base churn",
      "first_relevant_rank": 2,
      "flags": [
@@ -9274,7 +9274,7 @@
      "id": "q20",
      "type": "en",
      "question": "What is rotational churn?",
-     "top1_score": 15.047894688783803,
+     "top1_score": 15.047894688783801,
      "top1": "Churn rate / Customer base churn",
      "first_relevant_rank": 1,
      "flags": [
@@ -9294,7 +9294,7 @@
      "id": "q21",
      "type": "en",
      "question": "What is the 40% rule for product-market fit?",
-     "top1_score": 31.384133196952348,
+     "top1_score": 31.384133196952344,
      "top1": "Product–market fit / The 40% rule",
      "first_relevant_rank": 1,
      "flags": [
@@ -9494,7 +9494,7 @@
      "id": "q31",
      "type": "en",
      "question": "What exit events do venture capitalists hope for?",
-     "top1_score": 16.81977968677592,
+     "top1_score": 16.819779686775924,
      "top1": "Venture capital / Financing",
      "first_relevant_rank": 4,
      "flags": [
@@ -9534,7 +9534,7 @@
      "id": "q33",
      "type": "cross_lingual",
      "question": "Gross churn và net churn khác nhau ở điểm nào?",
-     "top1_score": 16.719140869836576,
+     "top1_score": 16.719140869836572,
      "top1": "Churn rate / Customer base churn",
      "first_relevant_rank": 1,
      "flags": [
@@ -9554,7 +9554,7 @@
      "id": "q34",
      "type": "cross_lingual",
      "question": "Nhà đầu tư vòng Series A thường mua bao nhiêu phần trăm công ty?",
-     "top1_score": 30.686576101132832,
+     "top1_score": 30.68657610113283,
      "top1": "Khởi nghiệp / Các vòng đầu tư",
      "first_relevant_rank": null,
      "flags": [
@@ -9594,7 +9594,7 @@
      "id": "q36",
      "type": "cross_lingual",
      "question": "Andy Rachleff nêu những sai lầm phổ biến nào khi tìm product-market fit?",
-     "top1_score": 31.27048967453417,
+     "top1_score": 31.270489674534172,
      "top1": "Product–market fit / History",
      "first_relevant_rank": 2,
      "flags": [
@@ -9634,7 +9634,7 @@
      "id": "q38",
      "type": "cross_lingual",
      "question": "Who is the governor of the State Bank of Vietnam?",
-     "top1_score": 12.889072047186366,
+     "top1_score": 12.889072047186367,
      "top1": "Ngân hàng Nhà nước Việt Nam / ",
      "first_relevant_rank": null,
      "flags": [
@@ -9734,7 +9734,7 @@
      "id": "q43",
      "type": "no_answer",
      "question": "Hạn mức giao dịch ví điện tử mỗi tháng theo quy định là bao nhiêu?",
-     "top1_score": 23.691451239814562,
+     "top1_score": 23.69145123981456,
      "top1": "Thương mại điện tử / Quy định của Việt Nam",
      "first_relevant_rank": null,
      "flags": [
@@ -9774,7 +9774,7 @@
      "id": "q45",
      "type": "no_answer",
      "question": "What is the average CAC of Vietnamese e-wallets?",
-     "top1_score": 16.136414984692873,
+     "top1_score": 16.13641498469287,
      "top1": "Customer acquisition cost / Customer acquisition costs in the environment of start-ups and venture capital",
      "first_relevant_rank": null,
      "flags": [
@@ -9814,7 +9814,7 @@
      "id": "q47",
      "type": "no_answer",
      "question": "What is the typical Series B round size in Southeast Asia?",
-     "top1_score": 22.079096480578542,
+     "top1_score": 22.079096480578546,
      "top1": "Series A round / ",
      "first_relevant_rank": null,
      "flags": [
