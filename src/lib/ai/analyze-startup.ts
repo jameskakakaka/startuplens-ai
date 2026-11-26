@@ -5,6 +5,13 @@ import OpenAI from "openai";
 import { zodTextFormat } from "openai/helpers/zod";
 
 import { getOpenAIClient } from "./client";
+import {
+  getOpenAIModel,
+  OPENAI_MAX_RETRIES,
+  OPENAI_RETRY_BASE_DELAY_MS,
+} from "./config";
+import { isRetryableOpenAIError, withRetry } from "./retry";
+import { logEvent } from "@/lib/observability";
 
 import {
   buildStartupAnalysisPrompt,
@@ -27,14 +34,15 @@ import {
 } from "./validate-ai-response";
 
 export class AIAnalysisError extends Error {
-  constructor(message: string) {
-    super(message);
+  constructor(message: string, options?: { cause?: unknown }) {
+    super(message, options);
     this.name = "AIAnalysisError";
   }
 }
 
 export async function analyzeStartup(
   input: StartupInput,
+  requestId: string | null = null,
 ): Promise<StartupAnalysis> {
   // Validate the input again at service boundary.
   const validatedInput = StartupInputSchema.parse(input);
@@ -47,9 +55,8 @@ export async function analyzeStartup(
   const openai = getOpenAIClient();
 
   try {
-    const response = await openai.responses.parse({
-      model:
-        process.env.OPENAI_MODEL || "gpt-5.4-mini",
+    const callModel = () => openai.responses.parse({
+      model: getOpenAIModel(),
 
       input: [
         {
@@ -72,6 +79,22 @@ export async function analyzeStartup(
 
       max_output_tokens: 4500,
       store: false,
+    });
+
+    const response = await withRetry(callModel, {
+      maxRetries: OPENAI_MAX_RETRIES,
+      baseDelayMs: OPENAI_RETRY_BASE_DELAY_MS,
+      isRetryable: isRetryableOpenAIError,
+      onRetry: (attempt, delayMs, error) =>
+        logEvent("info", "ai.analysis.retry", {
+          requestId,
+          attempt,
+          delayMs,
+          upstreamStatus:
+            error instanceof OpenAI.APIError
+              ? (error.status ?? null)
+              : null,
+        }),
     });
 
     if (response.status !== "completed") {
@@ -99,8 +122,11 @@ export async function analyzeStartup(
       throw error;
     }
 
+    // Keep the original error as `cause` for debugging,
+    // but do not leak its message to the client.
     throw new AIAnalysisError(
       "Unexpected AI generation failure.",
+      { cause: error },
     );
   }
 }

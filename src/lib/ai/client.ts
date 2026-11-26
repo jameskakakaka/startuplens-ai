@@ -3,6 +3,8 @@ import "server-only";
 
 import OpenAI from "openai";
 
+import { OPENAI_TIMEOUT_MS } from "./config";
+
 let client: OpenAI | null = null;
 
 export function getOpenAIClient(): OpenAI {
@@ -18,9 +20,10 @@ export function getOpenAIClient(): OpenAI {
     client = new OpenAI({
       apiKey,
 
-      timeout: 30_000,
+      timeout: OPENAI_TIMEOUT_MS,
 
-      // No hidden billable retries during development.
+      // SDK retries are off: retries are done explicitly in
+      // analyze-startup.ts so each one is bounded and logged.
       maxRetries: 0,
     });
   }
