@@ -35,10 +35,13 @@ SAAS, DD, VC = "en:Software as a service", "en:Due diligence", "en:Venture capit
 
 ROWS = [
     # --- Vietnamese ---
-    ("vi", "Thuật ngữ 'kỳ lân' cho công ty khởi nghiệp do ai đặt ra?", [KL],
-     ["bởi nhà đầu tư mạo hiểm Aileen Lee"], "Nhà đầu tư mạo hiểm Aileen Lee, năm 2013."),
-    ("vi", "Công ty khởi nghiệp trị giá trên 10 tỉ USD được gọi là gì?", [KL],
-     ["Decacorn là từ được sử dụng cho các công ty trên 10 tỉ USD"], "Decacorn."),
+    # q01/q02: the "Khởi nghiệp" article also answers these; it was missing from
+    # the v1 labels and found during failure analysis (see README).
+    ("vi", "Thuật ngữ 'kỳ lân' cho công ty khởi nghiệp do ai đặt ra?", [KL, KN],
+     ["bởi nhà đầu tư mạo hiểm Aileen Lee", "nhà đầu tư mạo hiểm Aileen Lee đặt ra"], "Nhà đầu tư mạo hiểm Aileen Lee, năm 2013."),
+    ("vi", "Công ty khởi nghiệp trị giá trên 10 tỉ USD được gọi là gì?", [KL, KN],
+     ["Decacorn là từ được sử dụng cho các công ty trên 10 tỉ USD",
+      "công ty được gọi là decacorn"], "Decacorn."),
     ("vi", "Ngân hàng Quốc gia Việt Nam được thành lập theo sắc lệnh nào?", [NH],
      ["sắc lệnh số 15/SL"], "Sắc lệnh số 15/SL ngày 6/5/1951."),
     ("vi", "Năm 1960 Ngân hàng Quốc gia Việt Nam được đổi tên thành gì?", [NH],
