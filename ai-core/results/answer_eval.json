@@ -1,0 +1,27 @@
+{
+ "n": 47,
+ "abstention": {
+  "no_answer_refused": "8/8",
+  "answerable_answered": "19/39",
+  "refused_by_gate": 3,
+  "refused_by_generator": 17
+ },
+ "schema_valid_rate": 0.514,
+ "context_has_evidence_rate": 0.923,
+ "nli": {
+  "answers_scored": 0,
+  "mean_faithfulness": null,
+  "answers_with_unsupported_sentence": 0
+ },
+ "judge": {
+  "answers_judged": 0,
+  "parse_failures": 0,
+  "mean_faithfulness_1to5": null,
+  "mean_correctness_1to5": null
+ },
+ "generation_speed": {
+  "mean_new_tokens": 23.568,
+  "mean_seconds": 7.235,
+  "tokens_per_second": 3.26
+ }
+}
