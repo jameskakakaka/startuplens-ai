@@ -77,10 +77,17 @@ def phase_generate() -> None:
     from startuplens_rag.pipeline import Hit
 
     rows = load(ANSWERS)
+    # Resumable: rows that already have an answer are skipped.
+    todo = [r for r in rows if "answer" not in r]
+    for row in todo:
+        if row["abstained"]:  # the gate refused: no model call needed
+            row.update(answer=NOT_FOUND, citations=[], schema_error="", gen_tokens=0, gen_s=0.0)
+    save(rows)  # bug fix: an abstained LAST row was never saved before
+    if not any("answer" not in r for r in rows):
+        return
     llm = LocalLLM(GENERATOR_MODEL)
     for i, row in enumerate(rows, 1):
-        if row["abstained"]:
-            row.update(answer=NOT_FOUND, citations=[], schema_error="", gen_tokens=0, gen_s=0.0)
+        if "answer" in row:
             continue
         hits = [Hit(Chunk(str(n), "", c["title"], c["url"], "", c["text"]), c["score"])
                 for n, c in enumerate(row["contexts"])]
