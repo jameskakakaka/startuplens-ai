@@ -14,6 +14,9 @@ measurement.
 |---|---|---|
 | **Web app** (`src/`) | Next.js 16, TypeScript, OpenAI Structured Outputs, Zod, Prisma + PostgreSQL | Pitch → 3 scored dimensions with rationales, risks, information gaps, founder questions, calibrated confidence. History, compare, delete. |
 | **Retrieval service** (`ai-core/`) | Python, Hugging Face (multilingual-e5-small, mMiniLM cross-encoder), FAISS, FastAPI | Hybrid BM25 + dense retrieval with re-ranking and an abstention gate over 21 Wikipedia articles; 47-question gold set; ablation and latency benchmarks. |
+| **Generation + evaluation** (`ai-core/`) | Qwen2.5-0.5B / 1.5B-Instruct, mDeBERTa-xnli | Local answer generation with citations, schema-validated; NLI faithfulness and LLM-as-a-judge code (not yet run, see below). |
+| **Fine-tuning** (`ai-core/`) | PyTorch, `peft` (LoRA), BANKING77 | Hand-written training loop; frozen vs LoRA vs full fine-tune for banking intent detection; zero-shot test on Vietnamese. |
+| **OCR → extraction** (`ai-core/`) | EasyOCR, Pydantic | Vietnamese receipts → merchant / date / total with schema validation; CER and field accuracy, clean vs noisy. |
 
 ---
 
@@ -66,6 +69,10 @@ into the analysis prompt (see *Future work*).
 | NumPy cosine + FAISS `IndexFlatIP` | ~400 chunks: exact search is instant; FAISS shown equal in a test | HNSW / IVF (needed at millions of vectors), Qdrant |
 | FastAPI + Pydantic | Typed request/response schemas, async with threadpool for CPU-bound inference | Flask |
 | OpenAI Structured Outputs + Zod (web) | Decode-time JSON schema, then a stricter runtime schema (ranges, lengths) | Free-text + regex parsing |
+| Qwen2.5-0.5B generator, Qwen2.5-1.5B judge (local) | Free and offline; the judge is a different, larger model to avoid self-preference | A hosted LLM (stronger, costs money; not used) |
+| mDeBERTa-xnli for faithfulness | Sentence-level entailment is cheap, deterministic and multilingual | RAGAS with an LLM (needs a paid or larger model) |
+| Hand-written PyTorch loop + `peft` LoRA | Every step (forward, loss, backward, step, model selection) is visible | Hugging Face `Trainer` |
+| EasyOCR + rules + Pydantic | Pip-installable, supports Vietnamese, CPU; fields have checkable formats | Tesseract (needs system packages), a VLM (too large for CPU) |
 
 ---
 
@@ -75,7 +82,7 @@ Retrieval service (Python 3.12, CPU only, ~1.2 GB venv and ~950 MB of models on 
 
 ```bash
 cd ai-core && uv venv --python 3.12
-uv pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0 && uv pip install -r requirements.txt
+uv pip install --index-url https://download.pytorch.org/whl/cpu torch==2.14.1 torchvision==0.29.1 && uv pip install -r requirements.txt
 .venv/bin/pytest -q
 .venv/bin/uvicorn startuplens_rag.api:app --port 8000
 curl -s localhost:8000/search -H 'content-type: application/json' -d '{"query":"Tỷ lệ LTV/CAC bao nhiêu là tốt?"}'
@@ -92,7 +99,7 @@ npx prisma migrate deploy && npm run dev
 ```
 
 Tests: `npm run test:run` (60 passed, 3 live tests skipped unless `RUN_LIVE_AI_TESTS=true`) and
-`cd ai-core && .venv/bin/pytest -q` (30 passed). CI runs both plus typecheck and lint.
+`cd ai-core && .venv/bin/pytest -q` (47 passed). CI runs both plus typecheck and lint.
 
 ---
 
@@ -119,7 +126,9 @@ is split by a chunk boundary).
 ### Ablation — 39 answerable questions
 
 `cd ai-core && .venv/bin/python scripts/run_eval.py` (≈15 min on CPU, no API cost) →
-`results/ablation.json`, `results/ablation.md`.
+`results/ablation.json`, `results/ablation.md`. These numbers were produced with torch 2.15.0;
+the environment was later pinned to 2.14.1 (for EasyOCR) and the ablation has not been re-run
+on it.
 
 | Chunking | Retrieval | R@1 | R@3 | R@5 | R@10 | MRR@10 |
 |---|---|---|---|---|---|---|
@@ -182,12 +191,122 @@ failed, so refusing is the better outcome there.
 | q46 *How much did Vietnamese fintech startups raise in 2024?* (no answer) | answered | Near miss: a "fintech … raised in 2024" chunk about **Africa** scores above τ | Abstention gate. Next: entity / country consistency check |
 | q01, q02 (*kỳ lân*, *decacorn*) | — | **Label error**: the *Khởi nghiệp* article also contains the answer, but v1 labels only listed *Kỳ lân*. Found while reading failures | Labels corrected and re-run (v1 results are in the git history: section hybrid+rerank R@1 was 0.87) |
 
-### Not evaluated (and why)
-- **Answer faithfulness / relevance with LLM-as-a-judge, RAGAS, human review**: needs a paid
-  generator and judge; no API calls were made. The prompt (`grounding.build_grounded_prompt`)
-  and the citation-checking schema (`GroundedAnswer`) are implemented and unit-tested only.
+### Answer generation — what a 0.5B model does with good retrieval
+
+`.venv/bin/python scripts/run_answer_eval.py retrieve generate report` →
+`results/answers.jsonl`, `results/answer_eval.json`. Pipeline: best retriever → top-3
+chunks → abstention gate (τ = −0.47) → Qwen2.5-0.5B-Instruct (greedy, CPU) prompted to cite
+`[n]` or reply `NOT_FOUND` → parsed into the `GroundedAnswer` schema, which rejects a
+non-refusal without a valid citation.
+
+| Measure | Result |
+|---|---|
+| Unanswerable questions refused | **8 / 8** (7 by the gate, 1 by the generator) |
+| Answerable questions answered | **19 / 39** — 3 refused by the gate, **17 refused by the generator** |
+| … of those 17 generator refusals, evidence was in the context | **17 / 17** |
+| Retrieved context contained the evidence (answerable) | 0.92 |
+| Substantive answers with a valid citation | **1 / 19** |
+| Generation speed (CPU, fp32) | 3.3 tokens/s incl. prompt prefill; 7.2 s per answer |
+
+**What this shows**
+- **Retrieval is no longer the bottleneck; the generator is.** The evidence was in the
+  context for every question the model refused. A 0.5B model **over-refuses** when told to
+  say `NOT_FOUND` if unsure.
+- **Small models do not follow formatting instructions reliably.** 18 of 19 substantive
+  answers dropped the `[n]` citations, so the schema rejected them — and the *only* answer
+  that passed was `"The answer is [1]."`, which says nothing. **A valid format is not a good
+  answer**: the validator is necessary, not sufficient. Fixes: constrained decoding /
+  structured output, or a larger model.
+- **Faithful is not correct.** q38 *Who is the governor of the State Bank of Vietnam?* →
+  "Phạm Thanh Hà" (a *deputy* governor named in the same chunk). Every word is in the
+  context, so a faithfulness metric would pass it; only a correctness check catches it.
+  Several other answers were right but uncited (e.g. "3:1", "Marc Andreessen"); these are
+  qualitative observations from reading `answers.jsonl`, not a scored metric.
+
+### Not evaluated yet (code exists, not run)
+- **NLI faithfulness** (`faithfulness.py`, RAGAS-style: share of answer sentences entailed by
+  a retrieved chunk, mDeBERTa-xnli) and **LLM-as-a-judge** (`generation.py`: Qwen2.5-1.5B
+  scores faithfulness and correctness 1–5 into a Pydantic-validated verdict). Both are
+  unit-tested for parsing but were stopped before producing results (CPU time).
+  Run: `scripts/run_answer_eval.py nli judge report`.
+- **Human review** and judge-vs-human agreement: not done.
 - The web app's LLM behaviour is covered by 3 opt-in live smoke tests (evidence-rich, sparse,
   prompt-injection), run once each — not a statistical evaluation.
+
+---
+
+## Fine-tuning: banking intent detection
+
+`.venv/bin/python scripts/finetune_intent.py` → `results/intent.json` (≈1.5 h on CPU).
+
+- **Data**: BANKING77 (77 intents, English). Train 10,003 → 9,002 train / 1,001 validation
+  (stratified, seed 42); the official 3,080-example test split is used once, for the
+  checkpoint with the best **validation** macro-F1.
+- **Vietnamese**: `data/intent/vi_test.jsonl`, 80 utterances for 16 of the 77 intents, never
+  used in training → **zero-shot cross-lingual** transfer. Written for this project by the AI
+  assistant that helped build it; pending review by the author.
+- **Model**: `multilingual-e5-small` + mean pooling + linear head; 3 epochs, batch 32, AdamW,
+  linear warm-up/decay; LoRA r = 8 on attention query/value (lr 5e-4), full fine-tune with the
+  word-embedding matrix frozen (lr 5e-5).
+
+| Method | Trainable params | Train time (CPU) | Test acc | Test macro-F1 | Vietnamese zero-shot acc / macro-F1 |
+|---|---|---|---|---|---|
+| **Frozen e5 + logistic regression** | 29.6 K | **2 min** | **0.906** | **0.905** | **0.675** / 0.696 |
+| Full fine-tune | 21.7 M (18.4%) | 37 min | 0.820 | 0.803 | 0.625 / 0.685 |
+| LoRA r = 8 | 177 K (0.15%) | 55 min | 0.716 | 0.685 | 0.625 / 0.697 |
+
+**What I learned**
+- **Start with the simple baseline.** Frozen embeddings + a convex classifier converge in
+  minutes and beat both fine-tunes at this budget.
+- **Both fine-tunes were under-trained, not saturated**: validation accuracy was still rising
+  (LoRA 0.57 → 0.72 → 0.73; full 0.71 → 0.81 → 0.85) when the linear schedule reached zero.
+  Next: more epochs, a higher learning rate for the randomly initialised head, LoRA r = 16.
+- **LoRA saves memory and storage, not compute.** It was not faster here: epochs took 27, 15
+  and 12 min with LoRA vs 13, 11 and 12 min for full fine-tuning, because the backward pass
+  still runs through all 12 layers (plus the low-rank matmuls). Its wins are optimizer state
+  for ~0.15% of the parameters and a megabyte-sized adapter instead of a full model copy.
+- **Cross-lingual transfer comes from the multilingual embedding space.** ~0.63–0.68
+  accuracy on Vietnamese with zero Vietnamese training data; English fine-tuning did not
+  improve it.
+
+---
+
+## OCR → information extraction (Vietnamese receipts)
+
+`.venv/bin/python scripts/make_receipts.py && .venv/bin/python scripts/run_ocr_eval.py` →
+`results/ocr_eval.json` (v1, before fixes: `results/ocr_eval_v1.json`).
+
+- **Data**: 40 **synthetic** Vietnamese receipts (20 layouts × clean / noisy; noisy = rotation
+  ±3°, Gaussian blur, speckle noise, JPEG quality 35), rendered with exact ground truth. They
+  test the pipeline and its robustness to scan noise, not accuracy on real receipts.
+- **Pipeline** (`startuplens_rag/receipts.py`): EasyOCR (vi + en, CPU) → boxes grouped into
+  lines by vertical position → rules for merchant (first line), date (dd/mm/yyyy, validated),
+  total (amount after "TỔNG CỘNG", accent-insensitive) → `Receipt` Pydantic schema.
+- **CER** uses a hand-written Levenshtein distance.
+
+| Metric | Clean v1 | **Clean** | Noisy v1 | **Noisy** |
+|---|---|---|---|---|
+| Total amount correct | 0% | **100%** | 20% | **100%** |
+| Date correct | 100% | 100% | 100% | 100% |
+| Merchant correct (ignoring diacritics) | 100% | 100% | 95% | 95% |
+| Merchant correct (exact, with diacritics) | 45% | 45% | 0% | 0% |
+| All three fields correct | 0% | **100%** | 20% | **95%** |
+| CER | 0.32 | 0.03 | 0.43 | 0.19 |
+| Seconds per image (CPU) | 9.9 | | 9.6 | |
+
+**Failure analysis**
+- **Letter O read as digit 0**: EasyOCR read `229.000đ` as `229.OOOđ` in the bold total line,
+  so v1 extracted **no** totals from clean receipts. Fix: replace O/o with 0 only when it
+  touches a digit or thousands separator (`fix_digit_confusions`); words like "CỘNG" are
+  untouched. Rescored from the saved OCR lines, so the improvement is extraction only.
+- **CER v1 → now is a metric change, not better OCR**: the reference no longer includes the
+  `-----` separator rules, which carry no information but were ~¼ of the characters.
+- **Vietnamese diacritics are the open problem**: "CỬA" → "CỦA", "XƯA" → "XUA". Exact
+  merchant match is 45% clean and 0% noisy. Next: a Vietnamese-specific recogniser (e.g.
+  VietOCR), or a dictionary / language-model correction step.
+- **A VLM was not tried**: the smallest useful ones (~2B parameters, ~4 GB) are too slow on
+  this CPU. Rules work here because the fields have checkable formats; a VLM would matter for
+  free-form documents.
 
 ---
 
@@ -243,19 +362,24 @@ only once a self-hosted generator is added.
 - **Wikipedia is not a due-diligence source**; it stands in for a real document store
   (pitch decks, filings).
 - **No word segmentation** for Vietnamese; syllable tokens only.
-- **No generation in the loop**: retrieval quality is measured, answer quality is not.
+- **Generation is only partly evaluated**: abstention, citation validity and examples are
+  measured; NLI faithfulness, LLM-judge scores and human review are not (see above). The
+  generator is a 0.5B model, far smaller than a production one.
+- **Synthetic OCR data** and an **AI-written Vietnamese intent test set** (pending author
+  review): useful for mechanics and relative comparisons, not real-world accuracy.
 - Web app: no authentication or rate limiting; the HMAC signature prevents forged saves,
   not abuse.
 
 ## Future work
 1. Wire `/search` into `/api/analyze` so reports cite retrieved evidence.
-2. Run generation + LLM-as-a-judge (faithfulness, answer relevance) with position-swap and a
-   small human-agreement check; estimate cost first.
-3. Fix the two failure clusters: cross-lingual (query translation, weighted RRF) and
+2. Run NLI + LLM-as-a-judge on the saved answers, add a human-labelled sample and measure
+   judge–human agreement; try a larger generator or constrained decoding for citations.
+3. A tool-calling agent (retrieval + calculator) with step-level logging.
+4. Fix the two failure clusters: cross-lingual (query translation, weighted RRF) and
    unaccented queries (diacritic restoration before re-ranking).
-4. Fine-tune the embedder or re-ranker on in-domain (query, passage) pairs; Vietnamese
-   intent classifier in PyTorch.
-5. Serving: batch re-ranker inference, ONNX / int8 quantization; vLLM if a self-hosted
+5. Fine-tune the embedder or re-ranker on in-domain (query, passage) pairs; train the intent
+   models longer; LoRA on an LLM with a GPU.
+6. Serving: batch re-ranker inference, ONNX / int8 quantization; vLLM if a self-hosted
    generator is added.
 
 See [`docs/fundamentals.md`](docs/fundamentals.md) for the concepts behind each step.
