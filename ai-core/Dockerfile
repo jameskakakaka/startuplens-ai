@@ -3,8 +3,8 @@ FROM python:3.12-slim
 WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HF_HOME=/app/.hf
 
-# CPU-only torch keeps the image ~1.5 GB smaller than the default CUDA build.
-RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
+# CPU-only torch/torchvision keep the image ~1.5 GB smaller than the CUDA builds.
+RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.14.1 torchvision==0.29.1
 COPY requirements.txt requirements-ci.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
